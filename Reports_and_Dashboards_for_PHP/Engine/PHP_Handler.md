@@ -38,7 +38,7 @@ In this example, you can retrieve the JavaScript report object from the event ar
 
 > **Information**
 >
-> You can find more detailed information about the available functions and parameters of the JavaScript report generator in the [documentation Stimulsoft Reports.JS](../../Reports_JS/index.md)and [Stimulsoft Dashboards.JS](../../Reports_JS/index.md)  products.
+> You can find more detailed information about the available functions and parameters of the JavaScript report generator in the [documentation Stimulsoft Reports.JS](../../Reports_JS/index.md) and [Stimulsoft Dashboards.JS](../../Reports_JS/index.md) products.
 
 ### Triggering JavaScript events on the Node.js server-side
 
@@ -89,7 +89,7 @@ To trigger a PHP event, you need to add the function name as a variable or the f
 ?>
 ```
 
-The full example code is available on [GitHub](https://github.com/stimulsoft/Samples-Reports.PHP/blob/master/Rendering%20a%20Report%20from%20Code%20on%20the%20Server-Side.php).
+The full example code is available on [GitHub](https://github.com/stimulsoft/Samples-Reports.PHP/blob/master/Working%20with%20Report%20on%20the%20Server-Side/Rendering%20a%20Report%20with%20SQL%20from%20Code%20on%20the%20Server-Side.php).
 
 
 In this example, you can retrieve and modify all the database connection parameters from the event arguments.

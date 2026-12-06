@@ -302,6 +302,6 @@ def report():
 
 > **Information**
 >
-> In most cases, to work with the product, you should use only Python code, which provides interaction with all the main features. To configure the product more precisely and utilize all the capabilities of the JS reporting software, you must use JavaScript code. The option to deploy a product using only JavaScript code is described in the [Reports and Dashboards for JS](../../Reports_JS/index.md)section. In this case, the use of Python code is required only to [connect data adapters](Connecting_SQL_Data.md).
+> In most cases, to work with the product, you should use only Python code, which provides interaction with all the main features. To configure the product more precisely and utilize all the capabilities of the JS reporting software, you must use JavaScript code. The option to deploy a product using only JavaScript code is described in the [Reports and Dashboards for JS](../../Reports_JS/index.md) section. In this case, the use of Python code is required only to [connect data adapters](Connecting_SQL_Data.md).
 
 Various deployment and optimization options are discussed in the section [Optimizing scripts loading](Optimazing_scripts_loading.md).

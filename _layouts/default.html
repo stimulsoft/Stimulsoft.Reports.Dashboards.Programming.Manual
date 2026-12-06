@@ -645,6 +645,9 @@
 
     #content blockquote p { color: inherit; margin: 0; }
 
+    /* The text of the block is blue too, so a link is told apart by its underline, not by its color. */
+    #content blockquote a { text-decoration: underline; text-underline-offset: 2px; }
+
     #content hr {
       border: none;
       border-top: 1px solid var(--color-border);
@@ -1202,5 +1205,6 @@
       hljs.highlightElement(block);
     });
   </script>
+  {% include callouts.html %}
 </body>
 </html>

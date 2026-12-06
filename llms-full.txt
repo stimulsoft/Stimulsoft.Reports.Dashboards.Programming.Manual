@@ -48,7 +48,7 @@ Welcome to **Stimulsoft**:
 
 [PDF Forms](../PDF_Forms/index.md)
 
-The [first part of the documentation](https://www.stimulsoft.com/en/documentation/online/user-manual/) contains the description of work with visual parts of **Stimulsoft** products.
+The [first part of the documentation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.User.Manual/) contains the description of work with visual parts of **Stimulsoft** products.
 
 ---
 
@@ -23799,7 +23799,7 @@ In this example, you can retrieve the JavaScript report object from the event ar
 
 > **Information**
 >
-> You can find more detailed information about the available functions and parameters of the JavaScript report generator in the [documentation Stimulsoft Reports.JS](../../Reports_JS/index.md)and [Stimulsoft Dashboards.JS](../../Reports_JS/index.md)  products.
+> You can find more detailed information about the available functions and parameters of the JavaScript report generator in the [documentation Stimulsoft Reports.JS](../../Reports_JS/index.md) and [Stimulsoft Dashboards.JS](../../Reports_JS/index.md) products.
 
 ### Triggering JavaScript events on the Node.js server-side
 
@@ -23847,7 +23847,7 @@ To trigger a PHP event, you need to add the function name as a variable or the f
 ?>
 ```
 
-The full example code is available on [GitHub](https://github.com/stimulsoft/Samples-Reports.PHP/blob/master/Rendering%20a%20Report%20from%20Code%20on%20the%20Server-Side.php).
+The full example code is available on [GitHub](https://github.com/stimulsoft/Samples-Reports.PHP/blob/master/Working%20with%20Report%20on%20the%20Server-Side/Rendering%20a%20Report%20with%20SQL%20from%20Code%20on%20the%20Server-Side.php).
 
 In this example, you can retrieve and modify all the database connection parameters from the event arguments.
 
@@ -28438,7 +28438,7 @@ def report():
 
 > **Information**
 >
-> In most cases, to work with the product, you should use only Python code, which provides interaction with all the main features. To configure the product more precisely and utilize all the capabilities of the JS reporting software, you must use JavaScript code. The option to deploy a product using only JavaScript code is described in the [Reports and Dashboards for JS](../../Reports_JS/index.md)section. In this case, the use of Python code is required only to [connect data adapters](Connecting_SQL_Data.md).
+> In most cases, to work with the product, you should use only Python code, which provides interaction with all the main features. To configure the product more precisely and utilize all the capabilities of the JS reporting software, you must use JavaScript code. The option to deploy a product using only JavaScript code is described in the [Reports and Dashboards for JS](../../Reports_JS/index.md) section. In this case, the use of Python code is required only to [connect data adapters](Connecting_SQL_Data.md).
 
 Various deployment and optimization options are discussed in the section [Optimizing scripts loading](Optimazing_scripts_loading.md).
 
@@ -33854,6 +33854,21 @@ Source: https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Ma
 >
 >
 > However, it is possible to allow sub reports to be executed in **Compilation** mode regardless of the calculation mode of the main report. To do this, set the `AllowOpenSubReportWithCompilation` option to `true`. For example: `StiOptions.Engine.AllowOpenSubReportWithCompilation = true;`
+
+> **Information**
+>
+> By default, a report can load files of the server and resources of its local network, for example, a data file by its path or an image from an internal address. If reports are uploaded or edited by users of your application, for example, in the web designer, this access can be restricted. To do this, set the `AllowLoadingServerResources` option to `false` before working with reports. For example: `StiBaseOptions.AllowLoadingServerResources = false;`
+>
+>
+> In this case, only public **http** and **https** addresses are available to reports. Files of the server and addresses of its local network (`localhost`, `10.x.x.x`, `192.168.x.x` and others) are not loaded in:
+>
+> - file data sources (CSV, dBase, JSON, XML, Excel, GIS) and the OData connection;
+> - the Image component (a file path, `file://` or a local network address), the Rich Text component and sub-reports;
+> - images in Markdown and the Image element of dashboards;
+> - external resources inside SVG images.
+>
+>
+> The default value is `true`, so the behavior of existing applications does not change. In Stimulsoft Cloud the option is always disabled.
 
 In this chapter you can read questions related to the capabilities of the report engine.
 

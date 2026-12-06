@@ -43,4 +43,4 @@ Welcome to **Stimulsoft**:
 
 [PDF Forms](../PDF_Forms/index.md)
 
-The [first part of the documentation](https://www.stimulsoft.com/en/documentation/online/user-manual/) contains the description of work with visual parts of **Stimulsoft** products.
+The [first part of the documentation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.User.Manual/) contains the description of work with visual parts of **Stimulsoft** products.
