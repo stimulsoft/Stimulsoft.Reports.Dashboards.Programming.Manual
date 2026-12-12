@@ -120,7 +120,8 @@ Example of modifying a variable on the PHP server-side:
     $report->onPrepareVariables = function (StiVariablesEventArgs $args) {
         $args->variables['VariableString']->value = 'Text value';
         $args->variables['VariableInt']->value = 20;
-    };$report->loadFile('reports/Variables.mrt');
+    };
+    $report->loadFile('reports/Variables.mrt');
     $report->render();
 ?>
 ```

@@ -109,6 +109,7 @@ Example of simplified designer rendering without using an HTML page template:
     $report = new StiReport();
     $report->loadFile('reports/SimpleList.mrt'); 
     $designer->report = $report;
+    
     $designer->printHtml();
 ?>
 ```

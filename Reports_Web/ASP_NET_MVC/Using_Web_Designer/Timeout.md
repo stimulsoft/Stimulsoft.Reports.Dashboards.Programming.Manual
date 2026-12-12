@@ -10,7 +10,8 @@ Sets the time in minutes that the server will store the rendered report since th
 **Index.cshtml**
 
 ```
-...@Html.Stimulsoft().StiMvcDesigner("MvcDesigner1", 
+...
+@Html.Stimulsoft().StiMvcDesigner("MvcDesigner1", 
     new StiMvcDesignerOptions() {
         Server =
         {

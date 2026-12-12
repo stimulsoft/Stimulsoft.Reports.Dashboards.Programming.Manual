@@ -482,6 +482,13 @@
       font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, monospace;
     }
 
+    /* A curl command is one long line: it wraps on the screen instead of a scroll bar, the copied text stays one line. */
+    #content div.language-bash pre,
+    #content div.language-bash pre code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
     #content code {
       background: var(--color-code-bg);
       border: 1px solid var(--color-border);
@@ -1202,6 +1209,21 @@
   <script>
     document.querySelectorAll('#content pre code').forEach(function(block) {
       block.textContent = block.textContent.replace(/^\n/, '').replace(/\n$/, '');
+
+      // Kramdown puts the language of the fence on the wrapper (div.language-csharp), not on the code element,
+      // so highlight.js guessed every language and often got it wrong (C# as Kotlin or Java, HTML as Python).
+      // A block with a language is highlighted as that language; a block without one is still guessed.
+      var wrapper = block.closest('div[class*="language-"]');
+      var match = wrapper && wrapper.className.match(/(?:^|\s)language-(\S+)/);
+      var language = match && match[1] !== 'plaintext' ? match[1] : null;
+
+      // PHP with HTML around it is the php-template language of highlight.js.
+      if (language === 'php' && block.textContent.indexOf('?>') >= 0)
+        language = 'php-template';
+
+      if (language && hljs.getLanguage(language))
+        block.classList.add('language-' + language);
+
       hljs.highlightElement(block);
     });
   </script>

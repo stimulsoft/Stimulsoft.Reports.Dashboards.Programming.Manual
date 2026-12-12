@@ -7,7 +7,9 @@ After the report has been created you may either save the report as a special ba
 
 ```csharp
 ...
-Reports.Report master = new Reports.Report();master.RegData(dataSet);master.Design();
+Reports.Report master = new Reports.Report();
+master.RegData(dataSet);
+master.Design();
 ...
 ```
 

@@ -70,6 +70,7 @@ If the license is activated using a code string, it can be added conditionally. 
 
 <?php
     use Stimulsoft\StiLicense;
+    
     if (!empty($sessionID))
         StiLicense::setPrimaryFile('Your activation code...');
 ?>

@@ -6325,7 +6325,8 @@ Sets the time in minutes that the server will store the rendered report since th
 **Index.cshtml**
 
 ```
-...@Html.Stimulsoft().StiMvcDesigner("MvcDesigner1",
+...
+@Html.Stimulsoft().StiMvcDesigner("MvcDesigner1",
     new StiMvcDesignerOptions() {
         Server =
         {
@@ -17775,7 +17776,8 @@ You can using Angular Viewer API. **StiAngularViewer** contains api object that 
 ```typescript
 ...
 export class AppComponent {
-    @ViewChild('viewer') viewer: StimulsoftViewerComponent;...
+    @ViewChild('viewer') viewer: StimulsoftViewerComponent;
+    ...
 }
 ...
 ```
@@ -19205,7 +19207,8 @@ In the section `architect` for the parameter `builder`, set the type to `browser
             "main": "src/main.ts"
         }
     }
-}...
+}
+...
 ```
 
 If you plan to use pre-existing reports in the viewer or designer, you should add the path to them in the `assets` section.
@@ -19216,7 +19219,8 @@ If you plan to use pre-existing reports in the viewer or designer, you should ad
 ...
 "assets": [
     "src/reports"
-]...
+]
+...
 ```
 
 **Add the HttpClientModule module**
@@ -23430,6 +23434,7 @@ If the license is activated using a code string, it can be added conditionally. 
 
 <?php
     use Stimulsoft\StiLicense;
+
     if (!empty($sessionID))
         StiLicense::setPrimaryFile('Your activation code...');
 ?>
@@ -23691,6 +23696,7 @@ If the platform is already installed, it is enough to specify the path to the di
 
     //$nodejs->binDirectory = "C:\\Program Files\\nodejs";
     //$nodejs->binDirectory = "/usr/bin/nodejs";
+
     //$nodejs->workingDirectory = "";
 ?>
 ```
@@ -23732,7 +23738,13 @@ Example of loading and building a report template, and subsequently saving the b
 
 <?php
     use Stimulsoft\Report\Enums\StiEngineType;
-    use Stimulsoft\Report\StiReport;$report = new StiReport();$report->engine = StiEngineType::ServerNodeJS; $report->loadFile('reports/SimpleList.mrt', true);$report->render();$report->saveDocument('reports/SimpleList.mdc');
+    use Stimulsoft\Report\StiReport;
+
+    $report = new StiReport();
+    $report->engine = StiEngineType::ServerNodeJS;
+    $report->loadFile('reports/SimpleList.mrt', true);
+    $report->render();
+    $report->saveDocument('reports/SimpleList.mdc');
 ?>
 ```
 
@@ -23746,10 +23758,17 @@ Any errors that occur when working with Node.js packages, as well as when buildi
 
 <?php
     use Stimulsoft\Report\Enums\StiEngineType;
-    use Stimulsoft\Report\StiReport;$report = new StiReport();$report->engine = StiEngineType::ServerNodeJS; $report->loadFile('reports/SimpleList.mrt', true);$report->render();
+    use Stimulsoft\Report\StiReport;
+
+    $report = new StiReport();
+    $report->engine = StiEngineType::ServerNodeJS;
+    $report->loadFile('reports/SimpleList.mrt', true);
+    $report->render();
+
     if (!$report) {
         // The main text of the error as a string.
         $error = $report->nodejs->error;
+
         // The full error text as an array of strings.
         $errorStack = $report->nodejs->errorStack;
     }
@@ -24654,7 +24673,8 @@ Example of modifying a variable on the PHP server-side:
     $report->onPrepareVariables = function (StiVariablesEventArgs $args) {
         $args->variables['VariableString']->value = 'Text value';
         $args->variables['VariableInt']->value = 20;
-    };$report->loadFile('reports/Variables.mrt');
+    };
+    $report->loadFile('reports/Variables.mrt');
     $report->render();
 ?>
 ```
@@ -26965,6 +26985,7 @@ Example of simplified designer rendering without using an HTML page template:
     $report = new StiReport();
     $report->loadFile('reports/SimpleList.mrt');
     $designer->report = $report;
+
     $designer->printHtml();
 ?>
 ```
@@ -34289,7 +34310,9 @@ After the report has been created you may either save the report as a special ba
 
 ```csharp
 ...
-Reports.Report master = new Reports.Report();master.RegData(dataSet);master.Design();
+Reports.Report master = new Reports.Report();
+master.RegData(dataSet);
+master.Design();
 ...
 ```
 
@@ -37570,10 +37593,18 @@ The method of saving the structure of the dictionary file *.dct, for further ope
 
 ```csharp
 ...
-var picker = new Windows.Storage.Pickers.FileSavePicker(); picker.FileTypeChoices.Add("Files Dictionary (*.dct)", new System.Collections.Generic.List<string>() { ".dct" });picker.SuggestedFileName = "ReportDictionary1";picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;var storageFile = await picker.PickSaveFileAsync();if (storageFile != null){
+var picker = new Windows.Storage.Pickers.FileSavePicker();
+picker.FileTypeChoices.Add("Files Dictionary (*.dct)", new System.Collections.Generic.List<string>() { ".dct" });
+picker.SuggestedFileName = "ReportDictionary1";
+picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+
+var storageFile = await picker.PickSaveFileAsync();
+if (storageFile != null)
+{
     StiReport report = new StiReport();
     report.RegBusinessObject("Categories", "Categories", GetData());
-    report.Dictionary.SynchronizeBusinessObjects(3); await report.Dictionary.SaveAsync(storageFile);
+    report.Dictionary.SynchronizeBusinessObjects(3);
+    await report.Dictionary.SaveAsync(storageFile);
 }
 ...
 ```
@@ -37584,8 +37615,18 @@ The method of saving to a file ***.mrt**, with the structure of the report dicti
 
 ```
 ...
-var picker = new Windows.Storage.Pickers.FileSavePicker();picker.FileTypeChoices.Add("Files report (*.mrt)", new System.Collections.Generic.List<string>() { ".mrt" });picker.SuggestedFileName = "Report1";picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;var storageFile = await picker.PickSaveFileAsync();if (storageFile != null){
-    StiReport report = new StiReport();report.RegBusinessObject("Categories", "Categories", GetData()); report.Dictionary.SynchronizeBusinessObjects(3); await report.SaveAsync(storageFile);
+var picker = new Windows.Storage.Pickers.FileSavePicker();
+picker.FileTypeChoices.Add("Files report (*.mrt)", new System.Collections.Generic.List<string>() { ".mrt" });
+picker.SuggestedFileName = "Report1";
+picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+
+var storageFile = await picker.PickSaveFileAsync();
+if (storageFile != null)
+{
+    StiReport report = new StiReport();
+    report.RegBusinessObject("Categories", "Categories", GetData());
+    report.Dictionary.SynchronizeBusinessObjects(3);
+    await report.SaveAsync(storageFile);
 }
 ...
 ```
@@ -44201,7 +44242,9 @@ Put the **StiWebViewerSL** component on a web page. Then you need to use the fol
 
 ```csharp
 ...
-Stimulsoft.Report.StiReport report = new Stimulsoft.Report.StiReport();report.Load("Simple_List.mrt");WebViewerSL1.Report = report;
+Stimulsoft.Report.StiReport report = new Stimulsoft.Report.StiReport();
+report.Load("Simple_List.mrt");
+WebViewerSL1.Report = report;
 ...
 ```
 
@@ -44700,7 +44743,11 @@ Add the following code to display the rendered report (*.mdc, *.mdz, *.mdx):
 ```
 ...
 <Page x:Class="Demo.RT.BlankPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT"><viewerRT:StiViewerControl x:Name="viewerControl"/>
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT">
+
+    <viewerRT:StiViewerControl x:Name="viewerControl"/>
 </Page>
 ...
 ```
@@ -44742,7 +44789,11 @@ If the report has not been rendered, i.e. the report template is saved (*.mrt, *
 ```
 ...
 <Page x:Class="Demo.RT.BlankPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT"><viewerRT:StiViewerControl x:Name="viewerControl"/>
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT">
+
+    <viewerRT:StiViewerControl x:Name="viewerControl"/>
 </Page>
 ...
 ```
@@ -44751,13 +44802,28 @@ If the report has not been rendered, i.e. the report template is saved (*.mrt, *
 
 ```csharp
 ...
-namespace Demo.RT{
+namespace Demo.RT
+{
     public sealed partial class BlankPage : Page
     {
-        #region Handlersasync private void BlankPage_Loaded(object sender, RoutedEventArgs e){
-            StorageFolder folder = Windows.Storage.KnownFolders.DocumentsLibrary;StorageFile storageFile = await folder.GetFileAsync("SimpleList.mrt");StiReport report = new StiReport();await report.LoadAsync(storageFile);await report.RenderAsync();viewerControl.Report = report;
-        }#endregionpublic BlankPage(){
-            this.InitializeComponent();this.Loaded += BlankPage_Loaded;
+        #region Handlers
+        async private void BlankPage_Loaded(object sender, RoutedEventArgs e)
+        {
+            StorageFolder folder = Windows.Storage.KnownFolders.DocumentsLibrary;
+            StorageFile storageFile = await folder.GetFileAsync("SimpleList.mrt");
+
+            StiReport report = new StiReport();
+            await report.LoadAsync(storageFile);
+            await report.RenderAsync();
+
+            viewerControl.Report = report;
+        }
+        #endregion
+
+        public BlankPage()
+        {
+            this.InitializeComponent();
+            this.Loaded += BlankPage_Loaded;
         }
     }
 }
@@ -44779,7 +44845,11 @@ The report can be saved from the project code. Here is an example of the code to
 ```
 ...
 <Page x:Class="Demo.RT.BlankPage">
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT"><viewerRT:StiViewerControl x:Name="viewerControl"/>
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:viewerRT="using:Stimulsoft.Report.Viewer.RT">
+
+    <viewerRT:StiViewerControl x:Name="viewerControl"/>
 </Page>
 ...
 ```
@@ -44788,17 +44858,25 @@ The report can be saved from the project code. Here is an example of the code to
 
 ```csharp
 ...
-namespace Demo.RT{
-    public sealed partial class BlankPage : Page{
-        #region Handlersasync private void buttonSaveReport_Click(object sender, RoutedEventArgs e)
+namespace Demo.RT
+{
+    public sealed partial class BlankPage : Page
+    {
+        #region Handlers
+        async private void buttonSaveReport_Click(object sender, RoutedEventArgs e)
         {
             StiReport report = new StiReport();
             StorageFolder folder = Windows.Storage.KnownFolders.DocumentsLibrary;
             StorageFile storageFile = await folder.CreateFileAsync("Report1.mdc");
 
             await report.SaveDocumentAsync(storageFile);
-        }#endregionpublic BlankPage(){
-            this.InitializeComponent();this.Loaded += BlankPage_Loaded;
+        }
+        #endregion
+
+        public BlankPage()
+        {
+            this.InitializeComponent();
+            this.Loaded += BlankPage_Loaded;
         }
     }
 }

@@ -51,7 +51,8 @@ In the section `architect` for the parameter `builder`, set the type to `browser
             "main": "src/main.ts"
         }
     }
-}...
+}
+...
 ```
 
 If you plan to use pre-existing reports in the viewer or designer, you should add the path to them in the `assets` section.
@@ -63,7 +64,8 @@ If you plan to use pre-existing reports in the viewer or designer, you should ad
 ...
 "assets": [
     "src/reports"
-]...
+]
+...
 ```
 
 **Add the HttpClientModule module**

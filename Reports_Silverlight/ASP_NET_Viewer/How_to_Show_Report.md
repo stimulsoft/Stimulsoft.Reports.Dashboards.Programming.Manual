@@ -7,7 +7,9 @@ Put the **StiWebViewerSL** component on a web page. Then you need to use the fol
 
 ```csharp
 ...
-Stimulsoft.Report.StiReport report = new Stimulsoft.Report.StiReport();report.Load("Simple_List.mrt");WebViewerSL1.Report = report;
+Stimulsoft.Report.StiReport report = new Stimulsoft.Report.StiReport();
+report.Load("Simple_List.mrt");
+WebViewerSL1.Report = report;
 ...
 ```
 

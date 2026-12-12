@@ -20,6 +20,7 @@ If the platform is already installed, it is enough to specify the path to the di
     
     //$nodejs->binDirectory = "C:\\Program Files\\nodejs";
     //$nodejs->binDirectory = "/usr/bin/nodejs";
+    
     //$nodejs->workingDirectory = "";
 ?>
 ```
@@ -65,7 +66,13 @@ Example of loading and building a report template, and subsequently saving the b
 
 <?php
     use Stimulsoft\Report\Enums\StiEngineType;
-    use Stimulsoft\Report\StiReport;$report = new StiReport();$report->engine = StiEngineType::ServerNodeJS; $report->loadFile('reports/SimpleList.mrt', true);$report->render();$report->saveDocument('reports/SimpleList.mdc');
+    use Stimulsoft\Report\StiReport;
+    
+    $report = new StiReport();
+    $report->engine = StiEngineType::ServerNodeJS; 
+    $report->loadFile('reports/SimpleList.mrt', true);
+    $report->render();
+    $report->saveDocument('reports/SimpleList.mdc');
 ?>
 ```
 
@@ -81,10 +88,17 @@ Any errors that occur when working with Node.js packages, as well as when buildi
 
 <?php
     use Stimulsoft\Report\Enums\StiEngineType;
-    use Stimulsoft\Report\StiReport;$report = new StiReport();$report->engine = StiEngineType::ServerNodeJS; $report->loadFile('reports/SimpleList.mrt', true);$report->render();
+    use Stimulsoft\Report\StiReport;
+    
+    $report = new StiReport();
+    $report->engine = StiEngineType::ServerNodeJS; 
+    $report->loadFile('reports/SimpleList.mrt', true);
+    $report->render();
+    
     if (!$report) {
         // The main text of the error as a string.
         $error = $report->nodejs->error;
+        
         // The full error text as an array of strings.
         $errorStack = $report->nodejs->errorStack;
     }

@@ -13,10 +13,18 @@ The method of saving the structure of the dictionary file *.dct, for further ope
 
 ```csharp
 ...
-var picker = new Windows.Storage.Pickers.FileSavePicker(); picker.FileTypeChoices.Add("Files Dictionary (*.dct)", new System.Collections.Generic.List<string>() { ".dct" });picker.SuggestedFileName = "ReportDictionary1";picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;var storageFile = await picker.PickSaveFileAsync();if (storageFile != null){
+var picker = new Windows.Storage.Pickers.FileSavePicker(); 
+picker.FileTypeChoices.Add("Files Dictionary (*.dct)", new System.Collections.Generic.List<string>() { ".dct" });
+picker.SuggestedFileName = "ReportDictionary1";
+picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+
+var storageFile = await picker.PickSaveFileAsync();
+if (storageFile != null)
+{
     StiReport report = new StiReport();
     report.RegBusinessObject("Categories", "Categories", GetData()); 
-    report.Dictionary.SynchronizeBusinessObjects(3); await report.Dictionary.SaveAsync(storageFile); 
+    report.Dictionary.SynchronizeBusinessObjects(3); 
+    await report.Dictionary.SaveAsync(storageFile); 
 }
 ...
 ```
@@ -29,8 +37,18 @@ The method of saving to a file ***.mrt**, with the structure of the report dicti
 
 ```
 ...
-var picker = new Windows.Storage.Pickers.FileSavePicker();picker.FileTypeChoices.Add("Files report (*.mrt)", new System.Collections.Generic.List<string>() { ".mrt" });picker.SuggestedFileName = "Report1";picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;var storageFile = await picker.PickSaveFileAsync();if (storageFile != null){
-    StiReport report = new StiReport();report.RegBusinessObject("Categories", "Categories", GetData()); report.Dictionary.SynchronizeBusinessObjects(3); await report.SaveAsync(storageFile);
+var picker = new Windows.Storage.Pickers.FileSavePicker();
+picker.FileTypeChoices.Add("Files report (*.mrt)", new System.Collections.Generic.List<string>() { ".mrt" });
+picker.SuggestedFileName = "Report1";
+picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.ComputerFolder;
+
+var storageFile = await picker.PickSaveFileAsync();
+if (storageFile != null)
+{
+    StiReport report = new StiReport();
+    report.RegBusinessObject("Categories", "Categories", GetData()); 
+    report.Dictionary.SynchronizeBusinessObjects(3); 
+    await report.SaveAsync(storageFile);
 }
 ...
 ```
