@@ -9,9 +9,6 @@ Use Angular components with an ASP.NET Core server to view and edit reports. Ins
 [Angular Viewer](Angular_Viewer/index.md)
 
 
-[Angular Designer](Angular_Designer/index.md)
-
-
 [Activation](Activation.md)
 
 
