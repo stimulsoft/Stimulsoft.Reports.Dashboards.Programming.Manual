@@ -1,5 +1,7 @@
 # Reports and Dashboards for ASP.NET MVC
 
+[System requirements and packages](../../Introduction/System_Requirements.md)
+
 ASP.NET MVC is a technology for creating web applications and web services using the **Model-View-Controller** template. Stimulsoft provides tools for creating and displaying reports and dashboards on any device using this technology.
 
 Tools for creating and editing reports:

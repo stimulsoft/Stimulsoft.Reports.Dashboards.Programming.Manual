@@ -12,7 +12,7 @@
 The **HTML5 Viewer** (**StiMvcViewer**) component is designed for viewing reports in the web browser. You do not need to install the .NET Framework, ActiveX components, or any special plug-ins on the client-side. All you need is any modern Web browser.
 
 
-With the help of the **HTML5 Viewer**, you can view, print, and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on devices with no Flash or Silverlight support - tablets, smartphones. Also, Viewer supports the following interfaces: Mobile Interface and Touch Interface. These interfaces will be switched on automatically when the mobile devices are used or for the touchscreen displays.
+With the help of the **HTML5 Viewer**, you can view, print, and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, Viewer supports the following interfaces: Mobile Interface and Touch Interface. These interfaces will be switched on automatically when the mobile devices are used or for the touchscreen displays.
 
 
 The **HTML5 Viewer** component uses the AJAX technology to perform all actions (uploading a report, paging, scaling, interactivity in reports, etc.), allowing you to get rid of reloading the entire page and save Web traffic, and speed up work.

@@ -1,6 +1,20 @@
 # Create a Sample Page With Report Angular Viewer
 
-Create a simple page with a report webviewer. To do this, put the following libraries into the **WebContent\WEB-INF\lib\** directory: stimulsoft.lib.jar, stimulsoft.reports-base.jar, stimulsoft.reports-report.jar, stimulsoft.reports-flex.jar, stimulsoft.reports-web.jar, stimulsoft.reports-webviewer.jar . As a result, one can see the following (Figure 8):
+[Install the Java libraries with Maven](../Reports_Java/index.md)
+
+The following JSP example uses a classic servlet project. For a Jakarta EE project, use the matching servlet dependencies and descriptors.
+
+Add the dependency to pom.xml and reload the Maven project before editing web.xml.
+
+**pom.xml**
+
+```xml
+<dependency>
+  <groupId>com.stimulsoft</groupId>
+  <artifactId>stimulsoft-reports-libs</artifactId>
+  <version>2026.4.5</version>
+</dependency>
+```
 
 
 ![](../images/topics/Using_Java_HTML5_Viewer.Create_Sample_Page_With_Report_Web_Viewer_1.png)

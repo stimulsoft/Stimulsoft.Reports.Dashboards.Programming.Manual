@@ -12,7 +12,7 @@
 The **HTML5 Designer** (**StiDesigner**) component is designed to create reports in the web browser. You do not need to install the .NET Framework, ActiveX components or any special plug-ins on the client side. All that is needed is any modern Web browser.
 
 
-With help of **HTML5 Designer** you can create, edit, save and preview reports on any computer with any operating system installed. Since the designer uses only HTML and JavaScript technologies, it can be run on devices where there is no Flash or Silverlight support - tablets, smartphones. Also, the designer supports the Touch interface, which is automatically enabled when using devices with a touch screen.
+With help of **HTML5 Designer** you can create, edit, save and preview reports on any computer with any operating system installed. Since the designer uses only HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, the designer supports the Touch interface, which is automatically enabled when using devices with a touch screen.
 
 
 The **HTML5 Designer** component uses the **JavaScript** technology to perform all actions on reports, which allows you to get rid of reloading the entire page and speed up work.

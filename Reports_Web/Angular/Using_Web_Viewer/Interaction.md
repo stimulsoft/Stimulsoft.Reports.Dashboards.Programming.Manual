@@ -21,17 +21,17 @@ When using drill-down, under the main panel of the viewer, the drill-down panel 
 To work with dynamic sorting, collapsing and drill-down reports, no additional viewer settings are required. To perform any actions before sorting, collapsing or drill-down of the report, a special **Interaction** action is used. It will be called when interactive action of the viewer.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Actions.Interaction = "ViewerInteraction";
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
 
@@ -39,10 +39,9 @@ public IActionResult ViewerInteraction()
 {
     // Some code before any interaction
     // ...
-    
+
     return StiAngularViewer.InteractionResult(this);
 }
-...
 ```
 
 To get the type of action, you can use the parameters of the viewer. The viewer parameters are represented as an object of the **StiRequestParams** class, they are passed to any server side by any request, and contain all necessary information and states of the client part of the viewer. For each type of interactivity, the viewer has a certain type of action:
@@ -54,26 +53,24 @@ To get the type of action, you can use the parameters of the viewer. The viewer 
 * **Collapsing** – when using collapsing report blocks.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult ViewerInteraction()
 {
     StiRequestParams requestParams = StiAngularViewer.GetRequestParams(this);
     switch (requestParams.Action)
     {
         case StiAction.Sorting:
-            break;
-        
+        break;
+
         case StiAction.DrillDown:
-            break;
-        
+        break;
+
         case StiAction.Collapsing:
-            break;
+        break;
     }
-    
+
     return StiAngularViewer.InteractionResult(this);
 }
-...
 ```

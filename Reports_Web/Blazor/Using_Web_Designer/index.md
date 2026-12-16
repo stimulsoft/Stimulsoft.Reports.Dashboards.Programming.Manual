@@ -1,5 +1,7 @@
 # Designer
 
+[Check Blazor dependencies for .NET 10](../index.md)
+
 > **Samples**
 >
 > On GitHub, you may find the samples which show how to work with the **Blazor Designer** component. We support [Blazor Server](https://github.com/stimulsoft/Samples-Blazor-Server) and [Blazor WebAssembly](https://github.com/stimulsoft/Samples-Blazor-WebAssembly). All the examples are separate projects, grouped into one solution for the Visual Studio.

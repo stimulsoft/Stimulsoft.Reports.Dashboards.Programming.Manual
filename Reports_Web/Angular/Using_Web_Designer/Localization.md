@@ -1,34 +1,36 @@
 # Localization
 
+Use the controller in Editing Reports. Set options in Get before DesignerDataResult. Add action checks inside Post before ProcessRequestResult. Replace matching handlers instead of duplicating them.
+
+[Editing reports in Angular](Add_Designer.md)
+
 > **Information**
 >
 > The `StiLocalization` class is also available for working with localization. A detailed description of its properties and methods can be found in the  chapter. "[Report Engine - Working with Localization](../../../Engine/Working_with_Localization.md)" chapter.
 
-The **HTML5 Designer** component supports the complete localization of its interface. Use the special **Localization** property to localize the report designer interface. As a value of this property, you should specify the path to the localization XML file (relative or absolute).
+The **Angular Designer** component supports the complete localization of its interface. Use the special **Localization** property to localize the report designer interface. As a value of this property, you should specify the path to the localization XML file (relative or absolute).
 
 
-**Index.cshtml**
+**DesignerController.Get**
 
 ```
-...
-@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions() {
+var options = new StiAngularDesignerOptions
+{
     Localization = "Localization/en.xml"
-})
-...
+};
 ```
 
 The interface of the report designer allows you to select the necessary localization from an accessible list. To do this, set value for the **LocalizationDirectory** property as the folder in which the localization XML files are stored.
 
 
-**Index.cshtml**
+**DesignerController.Get**
 
 ```
-...
-@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions() {
+var options = new StiAngularDesignerOptions
+{
     Localization = "Localization/en.xml",
     LocalizationDirectory = "Localization"
-})
-...
+};
 ```
 
 

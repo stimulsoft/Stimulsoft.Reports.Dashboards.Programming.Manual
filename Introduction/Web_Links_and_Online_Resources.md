@@ -14,7 +14,7 @@ This section describes how to get information about the latest news and announce
 
 * In addition, you can download packages of products Stimulsoft from other resources:
 
-* `Reports.Web`, Reports.Blazor, Reports.Angular Reports.Net, Reports.Wpf, `Reports.Web.NetCore, Dashboards.Blazor, Dashboards.Win, Dashboards.Web, Dashboards.Web.NetCore` from NuGet at [https://www.nuget.org/profiles/Stimulsoft](https://www.nuget.org/profiles/Stimulsoft)
+* `Reports.Web`, Reports.Blazor, Reports.Angular, Reports.Net, Reports.Wpf, `Dashboards.Blazor, Dashboards.Win, Dashboards.Web` from NuGet at [https://www.nuget.org/profiles/Stimulsoft](https://www.nuget.org/profiles/Stimulsoft)
 
 * Reports.Java from Maven at  [https://repo1.maven.org/maven2/com/stimulsoft](https://repo1.maven.org/maven2/com/stimulsoft)
 

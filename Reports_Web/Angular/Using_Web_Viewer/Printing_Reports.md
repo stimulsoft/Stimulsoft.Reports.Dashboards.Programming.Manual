@@ -25,17 +25,17 @@ The report will be printed directly to the printer without preview. After select
 The print function does not require additional settings for the viewer. If you need to perform any actions before printing a report, you can define a special **PrintReport** action.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Actions.PrintReport = "PrintReport";
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
 
@@ -43,10 +43,9 @@ public IActionResult PrintReport()
 {
     // Some code before print
     // ...
-    
+
     return StiAngularViewer.PrintReportResult(this);
 }
-...
 ```
 
 ### Print setup
@@ -63,37 +62,35 @@ If you choose printing a report in the viewer panel, a menu with printing option
 **WithPreview** – print to the HTML format with preview in a pop-up window.
 
 
-**Index.cshtml**
+**ViewerController.cs**
 
-```
-...
+```csharp
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Toolbar.PrintDestination = StiPrintDestination.Default;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```
 
 The **Angular Viewer** component is able to completely disable report printing. To do this, set the value of the **ShowPrintButton** property to **false**.
 
 
-**Index.cshtml**
+**ViewerController.cs**
 
-```
-...
+```csharp
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Toolbar.ShowPrintButton = false;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```

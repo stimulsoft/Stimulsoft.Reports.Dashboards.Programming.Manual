@@ -28,8 +28,8 @@ It can be any HTML file, but by default, the entry point is considered to be `in
 
 Currently, the following services can be used:
 
-- [cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/stimulsoft-reports-js/Scripts/stimulsoft.reports.js);
-- [unpkg.com](https://www.unpkg.com/stimulsoft-reports-js/Scripts).
+- [cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js);
+- [unpkg.com](https://unpkg.com/stimulsoft-reports-js/Scripts).
 
 
 These services provide access to script files via URLs from the [npm](https://www.npmjs.com/search?q=stimulsoft) packages [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js) and [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js). This allows you to include script files in your `index.html` file via their URLs. For example, using the `cdn.jsdelivr.net` service:
@@ -39,10 +39,10 @@ These services provide access to script files via URLs from the [npm](https://ww
 
 ```html
 ...
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js/Scripts/stimulsoft.reports.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js/Scripts/stimulsoft.designer.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js/Scripts/stimulsoft.viewer.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js/Scripts/stimulsoft.blockly.editor.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.viewer.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.designer.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.blockly.editor.js"></script>
 ...
 ```
 
@@ -53,18 +53,18 @@ Or, using the `unpkg.com` service:
 
 ```html
 ...
-<script type="text/javascript" src="https://www.unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.reports.js"></script>
-<script type="text/javascript" src="https://www.unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.dashboards.js"></script>
-<script type="text/javascript" src="https://www.unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.designer.js"></script>
-<script type="text/javascript" src="https://www.unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.viewer.js"></script>
-<script type="text/javascript" src="https://www.unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.blockly.editor.js"></script>
+<script type="text/javascript" src="https://unpkg.com/stimulsoft-dashboards-js@2026.4.5/Scripts/stimulsoft.reports.js"></script>
+<script type="text/javascript" src="https://unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.dashboards.js"></script>
+<script type="text/javascript" src="https://unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.viewer.js"></script>
+<script type="text/javascript" src="https://unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.designer.js"></script>
+<script type="text/javascript" src="https://unpkg.com/stimulsoft-dashboards-js/Scripts/stimulsoft.blockly.editor.js"></script>
 ...
 ```
 
 
 > **Information**
 >
-> Please note that using the `cdn.jsdelivr.net` and `unpkg.com` services, you can include various scripts provided in the [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js) and [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js) packages. Additionally, you can include script files of a specific npm package version by specifying it in the URL with the `@` symbol. For example, [https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2024.4.4/Scripts/stimulsoft.reports.js](https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2024.4.4/Scripts/stimulsoft.reports.js) or [https://www.unpkg.com/stimulsoft-reports-js@2024.4.4/Scripts/stimulsoft.reports.js](https://www.unpkg.com/stimulsoft-reports-js@2024.4.4/Scripts/stimulsoft.reports.js).
+> Please note that using the `cdn.jsdelivr.net` and `unpkg.com` services, you can include various scripts provided in the [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js) and [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js) packages. Additionally, you can include script files of a specific npm package version by specifying it in the URL with the `@` symbol. For example, [https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js](https://cdn.jsdelivr.net/npm/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js) or [https://unpkg.com/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js](https://unpkg.com/stimulsoft-reports-js@2026.4.5/Scripts/stimulsoft.reports.js).
 >
 >
 > If the version isn't specified in the URL, the script files will be loaded from the latest available version of the [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js)  or [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js) package.

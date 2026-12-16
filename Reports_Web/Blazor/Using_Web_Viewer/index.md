@@ -1,5 +1,7 @@
 # Viewer
 
+[Check Blazor dependencies for .NET 10](../index.md)
+
 > **Samples**
 >
 > Get acquainted with the examples of working with the **Blazor Viewer** component. The [Blazor Server](https://github.com/stimulsoft/Samples-Blazor-Server) and the [Blazor WebAssembly](https://github.com/stimulsoft/Samples-Blazor-WebAssembly) technologies are available on GitHub. All the samples are separate projects, grouped into one solution for Visual Studio.

@@ -1,22 +1,20 @@
 # Settings
 
-The **HTML5 Designer** configuration is done using properties that are located in the **StiNetCoreDesignerOptions** class. All properties are divided into groups, some of the groups contain subgroups of properties for ease of use. Below is an example of setting some properties of the designer.
+Use the controller in Editing Reports. Set options in Get before DesignerDataResult. Add action checks inside Post before ProcessRequestResult. Replace matching handlers instead of duplicating them.
+
+[Editing reports in Angular](Add_Designer.md)
+
+The **Angular Designer** configuration is done using properties that are located in the **StiAngularDesignerOptions** class. All properties are divided into groups, some of the groups contain subgroups of properties for ease of use. Below is an example of setting some properties of the designer.
 
 
-**Index.cshtml**
+**DesignerController.Get**
 
 ```
-...
-@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions() {
+var options = new StiAngularDesignerOptions
+{
     Theme = Stimulsoft.Report.Web.StiDesignerTheme.Office2022WhiteTeal,
     Localization = "Localization/en.xml",
-    Actions =
-    {
-        GetReport = "GetReport",
-        PreviewReport = "PreviewReport",
-        SaveReport = "SaveReport",
-        DesignerEvent = "DesignerEvent"
-    },
+
     Appearance =
     {
         ShowTooltipsHelp = false,
@@ -34,8 +32,7 @@ The **HTML5 Designer** configuration is done using properties that are located i
         ShowEmptyBand = false,
         ShowOverlayBand = false
     }
-})
-...
+};
 ```
 
 ### Basic settings (without groups)
@@ -43,9 +40,9 @@ The **HTML5 Designer** configuration is done using properties that are located i
 
 | **Name** | **Description** |
 | --- | --- |
-| Theme | Specifies the [theme of the report designer](../../ASP_NET_Core/Using_Web_Designer/Using_Themes.md). The list of available themes is located in the **StiDesignerTheme** enumeration. The default value is **Office2022WhiteBlue**. |
-| Localization | Specifies the path to the [XML localization file](../../ASP_NET_Core/Using_Web_Designer/Localization.md). The path can be absolute or relative. By default, English localization is used. It is built into the designer and does not require additional XML files. |
-| LocalizationDirectory | Specifies the path to the directory with [XML localization files](../../ASP_NET_Core/Using_Web_Designer/Localization.md). The localization files located in the specified folder will be loaded to the localization list in the designer panel. |
+| Theme | Specifies the [theme of the report designer](Using_Themes.md). The list of available themes is located in the **StiDesignerTheme** enumeration. The default value is **Office2022WhiteBlue**. |
+| Localization | Specifies the path to the [XML localization file](Localization.md). The path can be absolute or relative. By default, English localization is used. It is built into the designer and does not require additional XML files. |
+| LocalizationDirectory | Specifies the path to the directory with [XML localization files](Localization.md). The localization files located in the specified folder will be loaded to the localization list in the designer panel. |
 | Width | Sets the width of the component in the required units that are specified in the **Unit** class. The value can be set in pixels - **Unit.Pixel()**, points - **Unit.Point()** and per cent - **Unit.Percentage()**. By default, the component is expanded to the entire area of the browser window. |
 | Height | Sets the height of the component in the required units that are specified in the **Unit** class. The value can be set in pixels - **Unit.Pixel()**, points - **Unit.Point()** and per cent - **Unit.Percentage()**. By default, the component is expanded to the entire area of the browser window. |
 
@@ -54,15 +51,15 @@ The **HTML5 Designer** configuration is done using properties that are located i
 
 | **Name** | **Description** |
 | --- | --- |
-| GetReport | Specifies the name of the action method to prepare [the report template when loading the designer](../../ASP_NET_Core/Using_Web_Designer/Add_Designer.md). |
+| GetReport | Specifies the name of the action method to prepare [the report template when loading the designer](Add_Designer.md). |
 | OpenReport | Specifies the name of the action method to open the report template from the designer menu. |
-| CreateReport | Specifies the name of the action method to prepare the report template when [creating the new report](../../ASP_NET_Core/Using_Web_Designer/Creating_Report.md) in the designer. |
-| SaveReport | Specifies the name of the action method [to save the report template](../../ASP_NET_Core/Using_Web_Designer/Save_Report.md) on the server side.. |
-| SaveReportAs | Specifies the name of the action method to store the report template on the server side when using the **Save As** menu item. If no action is specified, the built-in method of saving [the report template](../../ASP_NET_Core/Using_Web_Designer/Save_Report.md) to the local disk will be used. |
-| PreviewReport | Specifies the name of the action method to prepare the rendered report in [the preview window](../../ASP_NET_Core/Using_Web_Designer/Preview.md). |
-| ExportReport | Specifies the name of the action method [to export reports](../../ASP_NET_Core/Using_Web_Designer/Additional_Functionality_of_Preview.md) to the specified format. |
-| Exit | Specifies the name of the action method to go to the desired view by clicking [the Exit button](../../ASP_NET_Core/Using_Web_Designer/Events.md) in the main menu of the report designer. |
-| DesignerEvent | Specifies the name of the action method of the report designer to handle [additional designer actions](../../ASP_NET_Core/Using_Web_Designer/Events.md), such as working with data, report components, and others. Also, this action is used to load scripts and designer styles. |
+| CreateReport | Specifies the name of the action method to prepare the report template when [creating the new report](Creating_Report.md) in the designer. |
+| SaveReport | Specifies the name of the action method [to save the report template](Save_Report.md) on the server side.. |
+| SaveReportAs | Specifies the name of the action method to store the report template on the server side when using the **Save As** menu item. If no action is specified, the built-in method of saving [the report template](Save_Report.md) to the local disk will be used. |
+| PreviewReport | Specifies the name of the action method to prepare the rendered report in [the preview window](Preview.md). |
+| ExportReport | Specifies the name of the action method [to export reports](Additional_Functionality_of_Preview.md) to the specified format. |
+| Exit | Specifies the name of the action method to go to the desired view by clicking [the Exit button](Events.md) in the main menu of the report designer. |
+| DesignerEvent | Specifies the name of the action method of the report designer to handle [additional designer actions](Events.md), such as working with data, report components, and others. Also, this action is used to load scripts and designer styles. |
 
 ### Server
 
@@ -73,7 +70,7 @@ The **HTML5 Designer** configuration is done using properties that are located i
 | RouteTemplate | Sets the route template that is returned when the report designer actions are executed. If the property is not set, then the MVC project template will be used instead. The default value of the property is null. |
 | RequestTimeout | Sets the time to wait for a response from the server in seconds, after which an error will be generated. The default value is 30 seconds. For big reports, it is recommended to increase this value. |
 | CacheTimeout | Sets the time in minutes that the server will store the rendered report since the last action of the viewer. The default setting is 10 minutes. |
-| CacheMode | Sets the report caching mode. It can take one of the following values of the **StiServerCacheMode** enumeration: **None** – caching is disabled in **HTML5 Designer**; **ObjectCache** – the cache is used as the storage, the report is stored as an object (default value); **ObjectSession** – the session is used as the storage, the report is stored as an object; **StringCache** – the server cache is used as the storage, the report is serialized to a packed string; **StringSession** – the session is used as a repository, the report is serialized into a packed string. |
+| CacheMode | Sets the report caching mode. It can take one of the following values of the **StiServerCacheMode** enumeration: **None** – caching is disabled in **Angular Designer**; **ObjectCache** – the cache is used as the storage, the report is stored as an object (default value); **ObjectSession** – the session is used as the storage, the report is stored as an object; **StringCache** – the server cache is used as the storage, the report is serialized to a packed string; **StringSession** – the session is used as a repository, the report is serialized into a packed string. |
 | CacheItemPriority | Sets the priority of the report stored in the server cache. This property affects the automatic clearing of the server memory in case of lack of memory. The lower the priority is, the greater is the chance of removing information from memory. |
 | AllowAutoUpdateCache | Sets the mode for automatic cache update. The report stored in the cache or server session will be automatically re-saved after a certain period of time if the designer is idle (about every 3 minutes). By default, the property is set to **true**. |
 | UseRelativeUrls | Sets the designer mode in which relative URLs are used for requests to the server. By default, the property is set to **true**. |

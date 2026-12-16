@@ -1,5 +1,7 @@
 # Caching
 
+For the file cache example, create a writable CacheFiles folder under AppContext.BaseDirectory, outside the web root. Call ConfigureCache once in the static constructor of ViewerController. Set a retention policy for the files.
+
 The **Angular Viewer** component allows you to use the server cache to store rendered reports. If you do not use caching, then, every time you request a page, you should load the report, connect data, and render it again. If you use caching, every time you refresh the page, the previously rendered report will be loaded from the cache.
 
 
@@ -9,17 +11,18 @@ When using caching, it should be taken into account that every report saved in t
 To use caching, you need to connect modules to work with a session or cache on the server side. To do this, just add the following services to the project in the start file of a project.
 
 
-**Startup.cs**
+**Program.cs**
 
 ```csharp
-...
-public void ConfigureServices(IServiceCollection services)
-{
-    services.AddMemoryCache();
-    services.AddSession();
-    services.AddMvc();
-}
-...
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddControllers();
+builder.Services.AddMemoryCache();
+
+var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.MapControllers();
+app.Run();
 ```
 
 You can manage caching with the following properties.
@@ -57,47 +60,42 @@ This property specifies the amount of time in minutes for which you want to save
 The **Angular Viewer** component provides the ability to define your own methods of working with report caching. For this purpose, a special class **StiCacheHelper** is used. It contains methods for obtaining a report from the cache and saving the report to the cache. It is necessary to create a new class inherited from **StiCacheHelper** and reload the above methods, which respectively have the names - **GetReport** and **SaveReport**.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
-public class ViewerController : Controller
+public class StiMyCacheHelper : StiCacheHelper
 {
-    public class StiMyCacheHelper : StiCacheHelper
+    public override StiReport GetReport(string guid)
     {
-        public override StiReport GetReport(string guid)
+        string path = System.IO.Path.Combine(AppContext.BaseDirectory, "CacheFiles", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(guid))));
+        if (System.IO.File.Exists(path))
         {
-            string path = System.IO.Path.Combine(this.HttpContext.Server.MapPath("CacheFiles"), guid);
-            if (System.IO.File.Exists(path))
-            {
-                StiReport report = new StiReport();
-                string packedReport = System.IO.File.ReadAllText(path);
-                if (guid.EndsWith("template")) report.LoadPackedReportFromString(packedReport);
-                else report.LoadPackedDocumentFromString(packedReport);
-                
-                return report;
-            }
-            return null;
-            
-            //return base.GetReport(guid);
+            StiReport report = new StiReport();
+            string packedReport = System.IO.File.ReadAllText(path);
+            if (guid.EndsWith("template")) report.LoadPackedReportFromString(packedReport);
+            else report.LoadPackedDocumentFromString(packedReport);
+
+            return report;
         }
-    
-        public override void SaveReport(StiReport report, string guid)
-        {
-            string packedReport = guid.EndsWith("template") ? report.SavePackedReportToString() : report.SavePackedDocumentToString();
-            string path = System.IO.Path.Combine(this.HttpContext.Server.MapPath("CacheFiles"), guid);
-            System.IO.File.WriteAllText(path, packedReport);
-            
-            //base.SaveReport(report, guid);
-        }
+        return null;
+
+        //return base.GetReport(guid);
     }
-    
-    static ViewerController()
+
+    public override void SaveReport(StiReport report, string guid)
     {
-        StiAngularViewer.CacheHelper = new StiMyCacheHelper();
+        string packedReport = guid.EndsWith("template") ? report.SavePackedReportToString() : report.SavePackedDocumentToString();
+        string path = System.IO.Path.Combine(AppContext.BaseDirectory, "CacheFiles", Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(guid))));
+        System.IO.File.WriteAllText(path, packedReport);
+
+        //base.SaveReport(report, guid);
     }
 }
-...
+
+static void ConfigureCache()
+{
+    StiAngularViewer.CacheHelper = new StiMyCacheHelper();
+}
 ```
 
 To initialize the work with report caching using the created class, it is enough to set it as a value of the static **StiAngularViewer.CacheHelper** property in the controller constructor.

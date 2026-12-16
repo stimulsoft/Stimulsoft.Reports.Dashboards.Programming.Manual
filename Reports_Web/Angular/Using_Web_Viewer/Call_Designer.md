@@ -1,34 +1,37 @@
 # Calling Designer from Viewer
 
-The **Angular Viewer** component has the ability to call the report designer. The special **Design** button in the toolbar of the viewer (the button is disabled by default) should be used. To use this feature, you should set the **ShowDesignButton** property to **true**, and also to define the **DesignReport** event handler.
+Enable the Design button in InitViewer. Import both Angular modules, add editing = false to the component and switch templates on the design event. Both controllers load the same server-side template.
 
-
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
-    options.Actions.DesignReport = "DesignReport";
+
     options.Toolbar.ShowDesignButton = true;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-
-public IActionResult DesignReport()
-{
-    StiReport report = StiAngularViewer.GetReportObject(this);
-    ViewBag.ReportName = report.ReportName;
-    
-    return View("Designer");
-}
-...
 ```
 
+**Angular template**
 
-> **Information**
->
-> The viewer does not run the designer, it only calls the specified action, in which you can get all the necessary parameters. Then, in the action, you can implement redirection to another View, which contains the report designer.
+```
+@if (editing) {
+<stimulsoft-designer-angular
+  [requestUrl]="'/api/designer'"
+  [height]="'100vh'">
+</stimulsoft-designer-angular>
+} @else {
+<stimulsoft-viewer-angular
+  [requestUrl]="'/Viewer/{action}'"
+  [action]="'InitViewer'"
+  (design)="editing = true"
+  [height]="'100vh'">
+</stimulsoft-viewer-angular>
+}
+```

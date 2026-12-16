@@ -3,16 +3,16 @@
 The main features of the viewer include the following operations: displaying the report, switching between the report pages, changing the scale and displaying the preview mode. All specified operations are performed in the AJAX mode without restarting the browser page. For the correct work of these operations, you should define a special **ViewerEvent** action.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
-    var requestParams = StiAngularViewer.GetRequestParams(this);            
+    var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
 
@@ -20,10 +20,9 @@ public IActionResult ViewerEvent()
 {
     // Some code before viewer event
     // ...
-    
+
     return StiAngularViewer.ViewerEventResult(this);
 }
-...
 ```
 
 

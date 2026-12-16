@@ -1,5 +1,7 @@
 # Reports and Dashboards for ASP.NET WebForms
 
+[System requirements and packages](../../Introduction/System_Requirements.md)
+
 ASP.NET is the technology for creating web applications and web services. Stimulsoft provides tools for creating and displaying reports and dashboards on any device using this technology.
 
 Tools for creating and editing reports:

@@ -1,5 +1,7 @@
 # Saving Reports
 
+The save example overwrites Edited.mrt in a server-controlled folder. Create the folder and grant the application write access. For shared applications, authorize access per user and resolve a report ID to a server-side path. Treat the submitted file name as display text only.
+
 The designer provides two options for saving a report, which are available in the main menu and on the designer's main panel: **Save** and **Save As**. Each of these saving options has its own modes and settings.
 
 **Saving a report on the client-side via JavaScript**
@@ -117,7 +119,10 @@ Example of saving an editable report as a file in a specified directory:
     $designer = new StiDesigner();
     $designer->onSaveReport = function (StiReportEventArgs $args) {
         $reportJson = $args->getReportJson();
-        file_put_contents('reports/' . $reportFileName, $reportJson);
+    $path = __DIR__ . '/reports/Edited.mrt';
+    if (file_put_contents($path, $reportJson, LOCK_EX) === false) {
+        throw new RuntimeException('Unable to save the report.');
+    }
     };
     
     $designer->process();

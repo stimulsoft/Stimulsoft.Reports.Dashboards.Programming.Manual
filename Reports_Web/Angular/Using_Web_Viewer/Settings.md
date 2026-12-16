@@ -1,17 +1,16 @@
 # Viewer Settings
 
-The **Angular Viewer** is configured using properties that are located in the **StiNetCoreViewerOptions** class. All properties are divided into groups. Some of the groups contain subgroups for ease of use. The following is an example of setting the properties of the viewer.
+The **Angular Viewer** is configured using properties that are located in the **StiAngularViewerOptions** class. All properties are divided into groups. Some of the groups contain subgroups for ease of use. The following is an example of setting the properties of the viewer.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
-    
+
     options.Theme = StiViewerTheme.Office2022WhiteTeal;
     options.Localization = "Localization/en.xml";
     options.Actions.GetReport = "GetReport";
@@ -23,10 +22,9 @@ public IActionResult InitViewer()
     options.Exports.DefaultSettings.ExportToPdf.ImageQuality = 0.75f;
     options.Exports.ShowExportToDbf = false;
     options.Exports.ShowExportToDif = false;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```
 
 ### Main settings (without groups)
@@ -132,7 +130,7 @@ public IActionResult InitViewer()
 | ShowPrintButton | Enables showing the button - **Print** - on the viewer toolbar. By default, the property is set to **true**. |
 | ShowOpenButton | Enables displaying the **Open** button on the toolbar of the viewer when viewing reports or dashboards. By default, the property is set to **false**. |
 | ShowSaveButton | Enables displaying the **Save** button on the toolbar of the viewer when viewing reports or dashboards. By default, the property is set to true. |
-| ShowSendEmailButton | Enables showing the button - **Send Email** - on the viewer toolbar. By default, the property is set to **false**. Also, you should [add the EmailReport action](../../ASP_NET_Core/Using_Web_Viewer/Send_Email.md). |
+| ShowSendEmailButton | Enables showing the button - **Send Email** - on the viewer toolbar. By default, the property is set to **false**. Also, you should [add the EmailReport action](Send_Email.md). |
 | ShowFindButton | Enables showing the button - **Find** - on the viewer toolbar. By default, the property is set to **true**. |
 | ShowBookmarksButton | Enables showing the button - **Bookmarks** - on the viewer toolbar. By default, the property is set to **true**. If the button is hidden, the bookmarks panel will not be displayed even if there are bookmarks in the report. |
 | ShowBookmarksPanel | Gets or sets a value indicating whether the **Bookmarks** panel is shown automatically when the report has bookmarks. Default value is **true**. |
@@ -175,11 +173,11 @@ public IActionResult InitViewer()
 | ShowExportToMht | Enables the export menu item - **MHT Web Archive**. By default, the property is set to **true**. |
 | ShowExportToText | Enables the export menu item - **Text File**. By default, the property is set to **true**. |
 | ShowExportToRtf | Enables the export menu item - **Rich Text File**. By default, the property is set to **true**. |
-| ShowExportToWord2007 | Enables the export menu item - **Microsoft Word 2007/2010 File**. By default, the property is set to **true**. |
+| ShowExportToWord | Enables the export menu item - **Microsoft Word 2007/2010 File**. By default, the property is set to **true**. |
 | ShowExportToOpenDocumentWriter | Enables the export menu item - **OpenDocument Writer File**. By default, the property is set to **true**. |
 | ShowExportToExcel | Enables the export menu item - **Microsoft Excel File**. By default, the property is set to **true**. |
 | ShowExportToExcelXml | Enables the export menu item - **Microsoft Excel Xml File**. By default, the property is set to **true**. |
-| ShowExportToExcel2007 | Enables displaying the **Microsoft Excel 2007/2010 File** export menu item when viewing reports, and the **Microsoft Excel** item when viewing dashboards. By default, the property is set to **true**. |
+| ShowExportToExcel | Enables displaying the **Microsoft Excel 2007/2010 File** export menu item when viewing reports, and the **Microsoft Excel** item when viewing dashboards. By default, the property is set to **true**. |
 | ShowExportToOpenDocumentCalc | Enables the export menu item - **OpenDocument Calc File**. By default, the property is set to **true**. |
 | ShowExportToCsv | Enables the export menu item - **CSV File**. By default, the property is set to **true**. |
 | ShowExportToDbf | Enables the export menu item - **DBF File**. By default, the property is set to **true**. |

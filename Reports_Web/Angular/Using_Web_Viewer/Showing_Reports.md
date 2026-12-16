@@ -2,57 +2,60 @@
 
 > **Notice**
 >
-> When a report is assigned to a viewer component, it is automatically generated. You only need to call the `report.render()` method if you want to perform specific actions with the rendered report before it is displayed in the viewer.
+> When a report is assigned to a viewer component, it is automatically generated. You only need to call the `report.Render()` method if you want to perform specific actions with the rendered report before it is displayed in the viewer.
 
 To show the report, you need to add the **stimulsoft-viewer-angular** component to the template and set it to the minimum required properties: request URL template & action name.
 
 
-**component.ts**
+**Angular template**
 
-```typescript
-...
-<stimulsoft-viewer-angular [requestUrl]="'http://server.url:51528/Viewer/{action}'" [action]="'Post'" ></stimulsoft-viewer-angular>
-...
+```
+<stimulsoft-viewer-angular
+  [requestUrl]="'/Viewer/{action}'"
+  [action]="'InitViewer'"
+  [height]="'100vh'">
+</stimulsoft-viewer-angular>
 ```
 
 And in the view controller, specify the necessary actions.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
-public IActionResult InitViewer()
-{
-    var requestParams = StiAngularViewer.GetRequestParams(this);            
-    var options = new StiAngularViewerOptions();
-    options.Actions.ViewerEvent = "ViewerEvent";
-    
-    return StiAngularViewer.ViewerDataResult(requestParams, options);
-}
+using Microsoft.AspNetCore.Mvc;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Angular;
+using Stimulsoft.Report.Web;
 
-public IActionResult ViewerEvent()
+[Route("Viewer/[action]")]
+public class ViewerController : Controller
 {
-    var requestParams = StiAngularViewer.GetRequestParams(this);
-        
-    if (requestParams.Action == StiAction.GetReport)
+    [HttpPost]
+    public IActionResult InitViewer()
     {
-        return GetReport(reportName);
+        var request = StiAngularViewer.GetRequestParams(this);
+        var options = new StiAngularViewerOptions();
+        options.Actions.GetReport = nameof(GetReport);
+        options.Actions.ViewerEvent = nameof(ViewerEvent);
+        return StiAngularViewer.ViewerDataResult(request, options);
     }
-    return StiAngularViewer.ProcessRequestResult(this);
-}
 
-public IActionResult GetReport()
-{
-    StiReport report = new StiReport();
-    report.Load(StiAngularHelper.MapPath(this, "Reports/SimpleList.mrt"));
-     
-    return StiAngularViewer.GetReportResult(this, report);
+    [HttpPost]
+    public IActionResult GetReport()
+    {
+        var report = StiReport.CreateNewReport();
+        report.Load(StiAngularHelper.MapPath(this, "Reports/SimpleList.mrt"));
+        return StiAngularViewer.GetReportResult(this, report);
+    }
+
+    [HttpPost]
+    public IActionResult ViewerEvent() =>
+        StiAngularViewer.ViewerEventResult(this);
 }
-...
 ```
 
-In the above example, processing of actions of the viewer is added. Angular viewer initialized by action configured in [requestUrl] & [action] here you need to specify **StiAngularViewerOptions** and **ViewerEvent** action. The **ViewerEvent** action handles the viewer events and if action is **GetReport** returns the report prepared for preview.
+InitViewer returns the URL actions. The viewer calls GetReport to load the template and ViewerEvent to process subsequent requests.
 
 
 > **Information**
@@ -65,16 +68,14 @@ In the above example, processing of actions of the viewer is added. Angular view
 If the report was not rendered before showing, the **Angular Viewer** component will automatically render it. So you can use report templates and rendered reports to display reports.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
 {
     StiReport report = new StiReport();
     report.LoadDocument(StiAngularHelper.MapPath(this, "Reports/SimpleList.mdc"));
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```

@@ -1,43 +1,73 @@
-# Showing Reports
+# Display a report in Swing
 
-> **Notice**
->
-> When a report is assigned to a viewer component, it is automatically generated. You only need to call the `Report.Render()` method if you want to perform specific actions with the rendered report before it is displayed in the viewer. Likewise, when using the compilation mode, you need to call the `Report.Compile()` method only if you have actions to perform with the compiled report before it is built and shown in the viewer.
+Install JDK 8 and Maven. Open PowerShell in an empty folder on Windows. The commands below use the Windows classpath separator. Make sure java, javac and mvn are on PATH and JAVA_HOME points to the JDK.
 
-Add the **StiViewerFx** component on the required component (for example on JFx):
+Download the raw Shapes.mrt template and put it in the project folder. This one-page sample uses built-in shapes and does not require a database.
 
+[Shapes.mrt — GitHub](https://github.com/stimulsoft/Samples-Reports.JAVA-for-Java-SE-and-Jakarta-EE/blob/master/samples/Reports/Shapes.mrt)
 
-**Jfx**
+**pom.xml**
 
-```
-...
-StiViewerFx viewerfx = new StiViewerFx(parentFrame);
-fx.add(viewerfx);
-...
-```
-
-where the **JFrameparentFrame** is a main Frame of the application. For better showing **StiViewerFx**, the parent component must have **BoxLayoutManager**. For loading and showing the report use the following method:
-
-
-**Jfx**
-
-```
-...
-viewerfx.getStiViewModel().loadDocumentFile(documentFile, showProgress);
-...
+```xml
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.docs</groupId>
+  <artifactId>example</artifactId>
+  <version>1</version>
+  <dependencies>
+    <dependency>
+      <groupId>com.stimulsoft</groupId>
+      <artifactId>stimulsoft-reports-libs</artifactId>
+      <version>2026.4.5</version>
+    </dependency>
+  </dependencies>
+</project>
 ```
 
-where the argument **documentFile** is a file of **mdc** documents, and the boolean value **showProgress** provides the ability to define whether to show the loading progress of the document (if it is set to true then the process is displayed, if false - it is not displayed.) It is also possible to display a report in the form of a dialog box, you can use the method:
+**Viewer.java**
 
+```java
+import com.stimulsoft.viewer.StiViewerFx;
+import java.io.File;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
-**Jfx**
+public class Viewer {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Shapes");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            StiViewerFx viewer = new StiViewerFx(frame);
+            frame.setContentPane(viewer);
+            frame.setSize(900, 700);
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+            viewer.getStiViewModel().loadDocumentFile(new File("Shapes.mrt"), true);
+        });
+    }
+}
+```
+
+Save the files side by side. Ask Maven to write the classpath, then compile and run Viewer.java in the same folder.
+
+**PowerShell**
 
 ```
-...
-StiViewerFx viewerfx = new StiViewerFx(parentFrame);
-JDialogviewerPopup = viewerfx.createPopup(parentFrame, modal);
-viewerPopup.setVisible(true);
-...
+mvn org.apache.maven.plugins:maven-dependency-plugin:3.6.1:build-classpath "-Dmdep.outputFile=cp.txt"
+$cp = (Get-Content -Raw cp.txt).Trim()
+javac -cp $cp Viewer.java
+java -cp ".;$cp" Viewer
 ```
 
-Where the argument **parentFrame** is a frame from which the dialog is displayed, and the Boolean value **modal** - dialog modality. The method returns **JDialog**, which subsequently can make the necessary manipulations, such as resizing, changing dialog parameters, visibility, etc.
+The Swing window shows a single page with colored shapes. loadDocumentFile renders an MRT template or opens an already rendered MDC document. For MDC files the second argument controls the progress dialog.
+
+For a modal viewer inside an existing Swing application, create a separate StiViewerFx instance with the parent frame and call createPopup on the event dispatch thread.
+
+**Java**
+
+```java
+StiViewerFx popupViewer = new StiViewerFx(frame);
+javax.swing.JDialog dialog = popupViewer.createPopup(frame, true);
+popupViewer.getStiViewModel().loadDocumentFile(new File("Shapes.mrt"), true);
+dialog.setVisible(true);
+```

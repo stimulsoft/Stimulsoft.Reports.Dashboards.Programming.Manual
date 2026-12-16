@@ -1,5 +1,9 @@
 # Usage
 
+Use Python 3.10 or later for both packages. Run pip with the same interpreter as the application.
+
+[System requirements and packages](../../Introduction/System_Requirements.md)
+
 To use the reporting tool, just install [stimulsoft-reports](https://pypi.org/project/stimulsoft-reports) or [stimulsoft-dashboards](https://pypi.org/project/stimulsoft-dashboards) package via a package manager by executing one of the following commands:
 
 

@@ -1,53 +1,90 @@
 # Editing Reports
 
-> **Information**
->
-> Since dashboards and reports use the same unified template format - MRT, methods for loading the template and working with data, the word “report” will be used in the documentation text.
+[Set up the application](../Get_Started.md)
 
-To edit a report template, you need to add the **StiNetCoreDesigner**  component to the page, specify the minimum necessary settings for it, and define the necessary actions in the view controller.
+In the sample application, install the designer package from the client directory. Add the controller, replace client/src/main.ts, rebuild the client and start the server.
 
-
-**Index.cshtml**
+**client**
 
 ```
-...
-@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions() {
-    Actions =
-    {
-        GetReport = "GetReport",
-        DesignerEvent = "DesignerEvent"
-    }
+npm install stimulsoft-designer-angular@2026.4.5
+```
+
+**client/src/main.ts**
+
+```typescript
+import { Component } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
+import { StimulsoftDesignerModule } from 'stimulsoft-designer-angular';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [StimulsoftDesignerModule],
+  template: `
+    <stimulsoft-designer-angular
+      [requestUrl]="'/api/designer'"
+      [height]="'100vh'">
+    </stimulsoft-designer-angular>
+  `
 })
-...
+class App {}
+
+bootstrapApplication(App, { providers: [provideHttpClient()] });
 ```
 
-
-**HomeController.cs**
+**Controllers/DesignerController.cs**
 
 ```csharp
-...
-public IActionResult GetReport()
-{
-    StiReport report = new StiReport();
-    report.Load(StiNetCoreHelper.MapPath(this, "Reports/SimpleList.mrt"));
-    //report.Load(StiNetCoreHelper.MapPath(this, "Reports/Dashboard.mrt"));
-    
-    return StiNetCoreDesigner.GetReportResult(this, report);
-}
+using Microsoft.AspNetCore.Mvc;
+using Stimulsoft.Report;
+using Stimulsoft.Report.Angular;
+using Stimulsoft.Report.Web;
 
-public IActionResult DesignerEvent()
+[Route("api/designer")]
+public class DesignerController : Controller
 {
-    return StiNetCoreDesigner.DesignerEventResult(this);
+    [HttpGet]
+    public IActionResult Get()
+    {
+        var request = StiAngularDesigner.GetRequestParams(this);
+        if (request.Action != StiAction.Undefined)
+            return StiAngularDesigner.ProcessRequestResult(this);
+
+        var options = new StiAngularDesignerOptions();
+        return StiAngularDesigner.DesignerDataResult(request, options);
+    }
+
+    [HttpPost]
+    public IActionResult Post()
+    {
+        var request = StiAngularDesigner.GetRequestParams(this);
+        if (request.ComponentType == StiComponentType.Designer)
+        {
+            if (request.Action == StiAction.GetReport)
+                return GetReport();
+            if (request.Action == StiAction.SaveReport)
+                return SaveReport();
+        }
+        return StiAngularDesigner.ProcessRequestResult(this);
+    }
+
+    private IActionResult GetReport()
+    {
+        var report = StiReport.CreateNewReport();
+        report.Load(StiAngularHelper.MapPath(this, "Reports/SimpleList.mrt"));
+        return StiAngularDesigner.GetReportResult(this, report);
+    }
+
+    private IActionResult SaveReport()
+    {
+        var report = StiAngularDesigner.GetReportObject(this);
+        var path = StiAngularHelper.MapPath(this, "Reports/Edited.mrt");
+        report.Save(path);
+        return StiAngularDesigner.SaveReportResult(this);
+    }
 }
-...
 ```
 
-
-![](../../../images/topics/Reports_Web.Angular.Using_Web_Designer.Add_Designer_1.png)
-
-The **GetReport** action is used to load an editable report template. It is called automatically after the report designer is loaded. The **DesignerEvent** action is designed to process various additional designer actions, such as working with data and components, previewing reports and others.
-
-
-> **Information**
->
-> The **DesignerEvent** action is mandatory. Without it, the correct work of the designer is impossible.
+The designer loads Reports/SimpleList.mrt. Change the title and save. The server overwrites Reports/Edited.mrt, so grant the application write access to Reports. For multiple users, isolate templates by access rights.

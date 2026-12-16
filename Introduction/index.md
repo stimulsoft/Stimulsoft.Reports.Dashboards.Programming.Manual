@@ -1,5 +1,7 @@
 # Introduction
 
+[System requirements and packages](System_Requirements.md)
+
 We are glad to welcome you to the online version of the documentation of **Stimulsoft Reports** products. The documentation describes the basics of using the **API** of our software. Here we will review how to pass data from code in a report, export reports to various file formats, inherit reports, work with the components and more:
 
 

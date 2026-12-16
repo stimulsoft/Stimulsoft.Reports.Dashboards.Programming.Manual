@@ -1,5 +1,7 @@
 # Saving a Report
 
+The save example overwrites Edited.mrt in a server-controlled folder. Create the folder and grant the application write access. For shared applications, authorize access per user and resolve a report ID to a server-side path. Treat the submitted file name as display text only.
+
 The designer provides two options for saving a report, available in the main menu and on the main toolbar: **Save** and **Save As**. Each of these saving options has its own modes and settings.
 
 ### Saving a report on the client-side of JavaScript
@@ -118,16 +120,15 @@ from stimulsoft_reports.events import StiReportEventArgs
 from stimulsoft_reports.report import StiReport
 
 def saveReport(args: StiReportEventArgs):
-    filePath = os.path.normpath(os.getcwd() + '\\static\\reports\\' + args.fileName)
+    filePath = os.path.join(os.getcwd(), "reports", "Edited.mrt")
     try:
         with open(filePath, mode='w', encoding='utf-8') as file:
             jsonReport = json.dumps(args.report, indent = 4)
             file.write(jsonReport)
-            file.close()
     except Exception as e:
-        return StiResult.getError(str(e))
+        return StiResult.getError('Unable to save the report.')
 
-    return f'The report was successfully saved to a {args.fileName} file.'
+    return 'Saved Edited.mrt.'
 
 designer = StiDesigner()
 designer.onSaveReport += saveReport

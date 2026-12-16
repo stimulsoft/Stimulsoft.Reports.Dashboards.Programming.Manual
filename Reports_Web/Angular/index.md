@@ -1,3 +1,13 @@
 # Reports for Angular
 
-.NET Core Angular is a cross-platform technology for creating Web applications for Windows, Linux and macOS. Stimulsoft provides tools for[displaying reports](Using_Web_Viewer/index.md) using this technology.
+[System requirements and packages](../../Introduction/System_Requirements.md)
+
+Use Angular components with an ASP.NET Core server to view and edit reports. Install Stimulsoft.Reports.Angular from NuGet.
+
+[Get started](Get_Started.md)
+
+[Angular Viewer](Using_Web_Viewer/index.md)
+
+[Angular Designer](Using_Web_Designer/index.md)
+
+[Activation](Activation.md)

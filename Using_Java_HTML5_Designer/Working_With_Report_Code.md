@@ -1,8 +1,24 @@
 # Installation and Description HTML5 Designer
 
+[Install the Java libraries with Maven](../Reports_Java/index.md)
+
+The following JSP example uses a classic servlet project. For a Jakarta EE project, use the matching servlet dependencies and descriptors.
+
+The save example overwrites Edited.mrt in a server-controlled folder. Create the folder and grant the application write access. For shared applications, authorize access per user and resolve a report ID to a server-side path. Treat the submitted file name as display text only.
+
 **Create a sample page with report webdesigner**
 
-Create a simple page with a report webdesigner. To do this, put the following libraries into the **WebContent\WEB-INF\lib\** directory: stimulsoft.lib.jar, stimulsoft.reports-base.jar, stimulsoft.reports-report.jar, stimulsoft.reports-flex.jar, stimulsoft.reports-web.jar, stimulsoft.reports-webdesigner.jar .
+Add the dependency to pom.xml and reload the Maven project before editing web.xml.
+
+**pom.xml**
+
+```xml
+<dependency>
+  <groupId>com.stimulsoft</groupId>
+  <artifactId>stimulsoft-reports-libs</artifactId>
+  <version>2026.4.5</version>
+</dependency>
+```
 
 
 Next, edit **web.xml** it should look like in Listing 1:
@@ -80,7 +96,7 @@ Leave unchanged the remaining web.xml blocks, which defines the servlets require
         final String reportPath = request.getSession().getServletContext().getRealPath("/reports/Master-Detail.mrt");
         final String xmlPath = request.getSession().getServletContext().getRealPath("/data/Demo.xml");
         final String xsdPath = request.getSession().getServletContext().getRealPath("/data/Demo.xsd");
-        final String savePath = request.getSession().getServletContext().getRealPath("/save/");
+final String savePath = System.getProperty("user.home");
             
         StiWebDesignerOptions options = new StiWebDesignerOptions();                
         StiWebDesigerHandler handler = new StiWebDesigerHandler(){
@@ -120,14 +136,12 @@ Leave unchanged the remaining web.xml blocks, which defines the servlets require
             }
                     
             public void onSaveReportTemplate(StiReport report, StiRequestParams requestParams, HttpServletRequest request) {
-                try {
-                    FileOutputStream fos = new FileOutputStream(savePath + requestParams.designer.fileName);
+try (FileOutputStream fos = new FileOutputStream(new java.io.File(savePath, "Edited.mrt"))) {
                     if (requestParams.designer.password != null) {
                         StiSerializeManager.serializeReport(report, fos, requestParams.designer.password);
                     } else {
                         StiSerializeManager.serializeReport(report, fos, true);
                     }
-                    fos.close();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }

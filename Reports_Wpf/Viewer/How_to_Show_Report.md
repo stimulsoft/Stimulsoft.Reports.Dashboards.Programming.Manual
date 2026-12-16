@@ -1,31 +1,83 @@
-# How to Show Report
+# Display a report in WPF
 
-> **Notice**
->
-> When a report is assigned to a viewer component, it is automatically generated. You only need to call the `Report.Render()` method if you want to perform specific actions with the rendered report before it is displayed in the viewer. Likewise, when using the compilation mode, you need to call the `Report.Compile()` method only if you have actions to perform with the compiled report before it is built and shown in the viewer.
+Create an empty folder on Windows with the .NET 10 SDK installed. Save the two files below in that folder.
 
-Just call one method to show a report:
+Download the raw Shapes.mrt template and put it in the project folder. This one-page sample uses built-in shapes and does not require a database.
 
+[Shapes.mrt — GitHub](https://github.com/stimulsoft/Samples-Reports.JAVA-for-Java-SE-and-Jakarta-EE/blob/master/samples/Reports/Shapes.mrt)
 
-**C#**
+**Viewer.csproj**
+
+```
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Stimulsoft.Reports.Wpf" Version="2026.4.5" />
+    <None Update="Shapes.mrt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+```
+
+**Program.cs**
 
 ```csharp
-...
-StiReport report = new StiReport();
-report.Load("report.mrt");
-report.ShowWithWpf();
-...
+using System;
+using System.IO;
+using Stimulsoft.Report;
+
+class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        var report = new StiReport();
+        report.Load(Path.Combine(AppContext.BaseDirectory, "Shapes.mrt"));
+        report.CalculationMode = StiCalculationMode.Interpretation;
+        report.ShowWithWpf(true);
+    }
+}
 ```
 
+Run the following command in the project folder. The project copies Shapes.mrt to the output directory so the viewer can find it through AppContext.BaseDirectory.
 
-**VB.NET**
+**Terminal**
+
+```
+dotnet run --project Viewer.csproj
+```
+
+ShowWithWpf(true) opens a modal viewer and keeps Main running until the window closes. In an existing WPF application with an active dispatcher, use ShowWithWpf() to open a nonmodal window. The viewer renders the template automatically. Call RenderWithWpf() first only if you need to change the rendered pages before displaying them.
+
+### Visual Basic alternative
+
+In a separate folder, save the same project XML as Viewer.vbproj. Add Shapes.mrt and Program.vb, then run the command below.
+
+**Program.vb**
 
 ```vbnet
-...
-Dim Report As StiReport = New StiReport()
-Report.Load("report.mrt")
-Report.ShowWithWpf()
-...
+Imports System
+Imports System.IO
+Imports Stimulsoft.Report
+
+Module Program
+    <STAThread>
+    Sub Main()
+        Dim report As New StiReport()
+        report.Load(Path.Combine(AppContext.BaseDirectory, "Shapes.mrt"))
+        report.CalculationMode = StiCalculationMode.Interpretation
+        report.ShowWithWpf(True)
+    End Sub
+End Module
 ```
 
-If the report was not rendered before showing, the **ShowWithWpf** method will render a report using the **RenderWithWpf** method.
+**Terminal**
+
+```
+dotnet run --project Viewer.vbproj
+```
+
+The viewer shows page 1 of 1 with the Shapes heading and rows of colored shapes. Reduce the zoom to see the entire page.

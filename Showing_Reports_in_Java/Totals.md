@@ -10,12 +10,12 @@ In addition to the standard (built-in) functions, there is an ability to define 
 * **public Object invoke(List&lt;Object&gt; args)** –  there must be a realization of a custom function.
 
 
-An example of using on the base of **Samples\webfx\**. Suppose you need to implement a custom **substring** function. In the class **my.actions.MyRenderReportAction** write the following:
+Suppose you need to implement a custom **substring** function. In the class **my.actions.MyRenderReportAction** write the following:
 
 
-**webfx**
+**Java**
 
-```
+```java
 ...
 public StiReport render(StiReport report) throws IOException, StiException {
     report.getCustomFunctions().add(new StiCustomFunction() {

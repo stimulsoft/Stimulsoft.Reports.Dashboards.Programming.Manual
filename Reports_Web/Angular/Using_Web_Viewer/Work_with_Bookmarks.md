@@ -8,39 +8,37 @@ The **Angular Viewer** component supports report bookmarks. When displaying such
 By default, the bookmarks bar width is 180 pixels, the **Angular Viewer** component allows you to change this value. For this, the **BookmarksTreeWidth** property, which value is specified in pixels, is used.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Appearance.BookmarksTreeWidth = 200;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```
 
 If work with report bookmarks is not required, you can disable this feature. For this, set the **ShowBookmarksButton** property to **false**.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Toolbar.ShowBookmarksButton = false;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```
 
 
@@ -51,18 +49,17 @@ public IActionResult InitViewer()
 When printing a report with bookmarks, the bookmark tree will be hidden. If you want to print bookmarks with the report, it is necessary to set the **BookmarksPrint** property to **true**.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Appearance.BookmarksPrint = true;
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```

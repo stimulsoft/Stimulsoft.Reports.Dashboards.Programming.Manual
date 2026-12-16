@@ -1,71 +1,67 @@
 # Connecting Data
 
+For the Oracle example, install Oracle.ManagedDataAccess.Core, register OracleClientFactory.Instance with DbProviderFactories under Oracle.ManagedDataAccess.Client and set REPORTS_ORACLE on the server.
+
 Data to a report can be connected in various ways. The easiest way is to store connection settings in the report template. You can also connect the data from the code, this can be done when the report is loaded in the **GetReport** action.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
 {
     DataSet ds = new DataSet();
     ds.ReadXml(StiAngularHelper.MapPath(this, "Data/Demo.xml"));
-    
+
     StiReport report = new StiReport();
     report.Load(StiAngularHelper.MapPath(this, "Reports/TwoSimpleLists.mrt"));
     report.Dictionary.Databases.Clear();
     report.RegData("Demo", ds);
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```
 
 Data for the report can be connected not only when the report is loaded. For example, you can connect new data at the moment of interactive actions in the viewer (applying report parameters, sorting, drill-down, collapsing). To do this, you should set the **Interaction** action for the **Angular Viewer** component, and, in the action handler, connect the data for the current report. The same way you can connect data in other actions of the viewer.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult InitViewer()
 {
     var requestParams = StiAngularViewer.GetRequestParams(this);
     var options = new StiAngularViewerOptions();
+    options.Actions.GetReport = "GetReport";
     options.Actions.ViewerEvent = "ViewerEvent";
     options.Actions.Interaction = "ViewerInteraction";
-    
+
     return StiAngularViewer.ViewerDataResult(requestParams, options);
 }
-...
 ```
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult ViewerInteraction()
-{ 
+{
     DataSet data = new DataSet();
     data.ReadXml(StiAngularHelper.MapPath(this, "Data/Demo.xml"));
-    
+
     StiReport report = StiAngularViewer.GetReportObject(this);
     report.RegData("Demo", data);
-    
+
     return StiAngularViewer.InteractionResult(this, report);
 }
-...
 ```
 
 If you want to connect new data only for a certain interactive action of the viewer, for example, only when you apply report parameters, you can use the parameters of the viewer. The viewer parameters are represented as an object of the **StiRequestParams** class, they are passed to any server side on any request, and contain all necessary information and states of the client part of the viewer. To determine the type of the action of the viewer, it is enough to check the **Action** property of the viewer parameters.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult ViewerInteraction()
 {
     StiRequestParams requestParams = StiAngularViewer.GetRequestParams(this);
@@ -73,16 +69,15 @@ public IActionResult ViewerInteraction()
     {
         DataSet data = new DataSet();
         data.ReadXml(StiAngularHelper.MapPath(this, "Data/Demo.xml"));
-        
+
         StiReport report = StiAngularViewer.GetReportObject(this);
         report.RegData("Demo", data);
-        
+
         return StiAngularViewer.InteractionResult(this, report);
     }
-    
+
     return StiAngularViewer.InteractionResult(this);
 }
-...
 ```
 
 ### SQL data sources
@@ -91,27 +86,26 @@ public IActionResult ViewerInteraction()
 The connection parameters to the SQL data source, as well as to any other ones, can be stored in the report template. If you want to set the connection parameters from the code before rendering the report (for example, for security reasons or depending on the authorized user), you can use the example below.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
 {
-    OracleConnection connection = new OracleConnection("Data Source=Oracle8i;Integrated Security=yes");
+    var factory = System.Data.Common.DbProviderFactories.GetFactory("Oracle.ManagedDataAccess.Client");
+    using var connection = factory.CreateConnection();
+    connection.ConnectionString = Environment.GetEnvironmentVariable("REPORTS_ORACLE");
     connection.Open();
-    OracleDataAdapter adapter = new OracleDataAdapter();
-    adapter.SelectCommand = new OracleCommand("SELECT * FROM Products", connection);
-     
-    DataSet dataSet = new DataSet("productsDataSet");
-    adapter.Fill(dataSet, "Products");
-     
+    using var command = connection.CreateCommand();
+    command.CommandText = "SELECT * FROM Products";
+    using var reader = command.ExecuteReader();
+    var dataSet = new DataSet("productsDataSet");
+    dataSet.Tables.Add("Products").Load(reader);
     StiReport report = new StiReport();
     report.Load(StiAngularHelper.MapPath(this, "Reports/SqlSampleReport.mrt"));
     report.RegData("Products", dataSet);
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```
 
 Also, for SQL data sources used in the report, you can specify the Query Timeout in seconds. The value of this property is stored in the report template for each SQL connection separately.
@@ -120,28 +114,26 @@ Also, for SQL data sources used in the report, you can specify the Query Timeout
 Below is an example of code that you may use to change the connection string for MS SQL, adjust the query, set the query timeout for the already created connection, and data sources in the report.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
-{ 
-    
+{
+
     StiReport report = new StiReport();
-    report.Load(StiAngularHelper.MapPath("Report.mrt"));
+    report.Load(StiAngularHelper.MapPath(this, "Report.mrt"));
     ((StiSqlDatabase)report.Dictionary.Databases["Connection"]).ConnectionString = @"Data Source=server;Integrated Security=True;Initial Catalog=DataBase";
     ((StiSqlSource)report.Dictionary.DataSources["DataSourceName"]).SqlCommand = "select * from Table where Column = 100";
     ((StiSqlSource)report.Dictionary.DataSources["DataSourceName"]).CommandTimeout = 1000;
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```
 
 
 > **Information**
 >
-> For SQL data sources of other types, the connection is created similarly, and an adapter corresponding to the type of the data source is connected. For example, for the MS SQL data source, you should connect SqlDataAdapter, for OracleDataAdapter is required for Oracle. Also, you should specify a connection string that matches the connection type.
+> Use the provider for your database. Keep credentials in server configuration. The following connection strings illustrate syntax only.
 
 The table below shows the connection string templates for different types of data sources.
 
@@ -178,40 +170,36 @@ The table below shows the connection string templates for different types of dat
 Connecting to XML and JSON data sources can be stored in the report template. If you want to specify data files from the code, you can use the example below.
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
 {
     DataSet data = new DataSet();
     data.ReadXml(StiAngularHelper.MapPath(this, "Data/Demo.xml"));
-    
+
     StiReport report = new StiReport();
     report.Load(StiAngularHelper.MapPath(this, "Reports/SimpleList.mrt"));
     report.RegData(data);
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```
 
 
-**HomeController.cs**
+**ViewerController.cs**
 
 ```csharp
-...
 public IActionResult GetReport()
 {
     DataSet data = StiJsonToDataSetConverterV2.GetDataSetFromFile(StiAngularHelper.MapPath(this, "Data/Demo.json"));
-    
+
     StiReport report = new StiReport();
     report.Load(StiAngularHelper.MapPath(this, "Reports/SimpleList.mrt"));
     report.RegData(data);
-    
+
     return StiAngularViewer.GetReportResult(this, report);
 }
-...
 ```
 
 

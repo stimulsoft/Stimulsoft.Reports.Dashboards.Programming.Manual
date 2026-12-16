@@ -1,5 +1,7 @@
 # Designer Events
 
+The save example overwrites Edited.mrt in a server-controlled folder. Create the folder and grant the application write access. For shared applications, authorize access per user and resolve a report ID to a server-side path. Treat the submitted file name as display text only.
+
 > **Information**
 >
 > Since dashboards and reports use the same unified template format - MRT, methods for loading the template and working with data, the word “report” will be used in the documentation text.
@@ -46,7 +48,7 @@ protected void StiWebDesigner1_SaveReport(object sender, StiReportDataEventArgs 
 {
     try
     {
-        e.Report.Save(Server.MapPath("Reports/" + e.Report.ReportName + ".mrt"));
+    e.Report.Save(Server.MapPath("~/App_Data/Edited.mrt"));
     }
     catch (Exception ex)
     {

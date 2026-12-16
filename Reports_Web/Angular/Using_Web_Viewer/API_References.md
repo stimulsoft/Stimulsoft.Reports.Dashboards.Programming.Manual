@@ -1,42 +1,40 @@
 # API References
 
-You can using Angular Viewer API. **StiAngularViewer** contains api object that allow to manipulate viewer or view states.
+Use the api property of StimulsoftViewerComponent to control the viewer. The template uses a local reference. Merge the ViewChild declaration into your component only if you need access from TypeScript.
 
 
 **app.component.ts**
 
 ```typescript
-...
+import { ViewChild } from '@angular/core';
+import { StimulsoftViewerComponent } from 'stimulsoft-viewer-angular';
+
 export class AppComponent {
-    @ViewChild('viewer') viewer: StimulsoftViewerComponent;
-    ...
+  @ViewChild('viewer') viewer!: StimulsoftViewerComponent;
 }
-...
 ```
 
-Enhance app.component.html, add reference to component, add display current page & zoom, add buttons that allow to zoom page to 50% & export report to PDF format with setting ImageQuality to 200:
+Enhance app.component.html, add reference to component, add display current page & zoom, add buttons that allow to zoom page to 50% & export report to PDF format with setting ImageResolution to 200:
 
 
 **app.component.html**
 
 ```html
-...
 Zoom is {{ viewer.api.zoom }}<br />
 Current page {{ viewer.api.currentPage + 1 }}<br />
-<input type="button" (click)="viewer.api.zoom = 50" value="Zomm to 50%" />
+<input type="button" (click)="viewer.api.zoom = 50" value="Zoom to 50%" />
 <input
-    type="button"
-    (click)="viewer.api.export('Pdf', { ImageResolution: 200 })"
-    value="Export to PDF"
+type="button"
+(click)="viewer.api.export('Pdf', { ImageResolution: 200 })"
+value="Export to PDF"
 />
 
 <stimulsoft-viewer-angular
-    #viewer
-    [requestUrl]="'http://localhost:60801/Viewer/{action}'"
-    [action]="'InitViewer'"
-    [height]="'600px'"
+#viewer
+[requestUrl]="'/Viewer/{action}'"
+[action]="'InitViewer'"
+[height]="'600px'"
 ></stimulsoft-viewer-angular>
-...
 ```
 
 ### Options

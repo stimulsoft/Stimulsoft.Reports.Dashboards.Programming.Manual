@@ -1,10 +1,14 @@
 # Preview
 
+Use the controller in Editing Reports. Set options in Get before DesignerDataResult. Add action checks inside Post before ProcessRequestResult. Replace matching handlers instead of duplicating them.
+
+[Editing reports in Angular](Add_Designer.md)
+
 > **Information**
 >
 > Since dashboards and reports use the same unified template format - MRT, methods for loading the template and working with data, the word “report” will be used in the documentation text.
 
-The **HTML5 Designer** component provides the ability to preview reports. To preview the report, just go to the appropriate tab in the designer window. The report template will be transferred to the server side, rendered and displayed in the embedded viewer.
+The **Angular Designer** component provides the ability to preview reports. To preview the report, just go to the appropriate tab in the designer window. The report template will be transferred to the server side, rendered and displayed in the embedded viewer.
 
 
 ![](../../../images/topics/Reports_Web.Angular.Using_Web_Designer.Preview_1.png)
@@ -12,33 +16,25 @@ The **HTML5 Designer** component provides the ability to preview reports. To pre
 Before previewing the report, it is possible to perform any necessary actions, for example, connect data for the report. To do this, you can use the special **PreviewReport** action that will be called before previewing the report.
 
 
-**Index.cshtml**
+**DesignerController.Post**
 
 ```
-...
-@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions() {
-    Actions =
-    {
-        PreviewReport = "PreviewReport"
-    }
-})
-...
+if (request.Action == StiAction.PreviewReport)
+    return PreviewReport();
 ```
 
 
-**HomeController.cs**
+**DesignerController.cs**
 
 ```csharp
-...
-public IActionResult PreviewReport()
+private IActionResult PreviewReport()
 {
-    StiReport report = StiNetCoreDesigner.GetActionReportObject(this);
-    
+    StiReport report = StiAngularDesigner.GetActionReportObject(this);
+
     DataSet data = new DataSet("Demo");
-    data.ReadXml(StiNetCoreHelper.MapPath(this, "Data/Demo.xml"));
+    data.ReadXml(StiAngularHelper.MapPath(this, "Data/Demo.xml"));
     report.RegData(data);
-    
-    return StiNetCoreDesigner.PreviewReportResult(this, report);
+
+    return StiAngularDesigner.PreviewReportResult(this, report);
 }
-...
 ```
