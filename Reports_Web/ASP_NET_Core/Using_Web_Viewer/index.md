@@ -9,10 +9,10 @@
 >
 > See on [GitHub](https://github.com/stimulsoft/Samples-NET.Core-MVC-CSharp) examples for working with the .NET Core HTML5 Viewer component. All examples are separate projects, grouped into one solution for Visual Studio.
 
-The **HTML5 Viewer** (**StiNetCoreViewer**) component is designed for viewing reports in the web browser. You do not need to install the .NET Framework, ActiveX components, or any special plug-ins on the client-side. All that is needed is any modern Web browser.
+The **HTML5 Viewer** (`StiNetCoreViewer`) component is designed for viewing reports in the web browser. You do not need to install the .NET Framework, ActiveX components, or any special plug-ins on the client-side. All that is needed is any modern Web browser.
 
 
-With the help of **HTML5 Viewer**, you can view, print, and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, the viewer supports the Touch interface, which is automatically enabled when using devices with a touch screen.
+With the help of **HTML5 Viewer**, you can view, print, and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, the viewer supports the `Touch` interface, which is automatically enabled when using devices with a touch screen.
 
 
 The **HTML5 Viewer** component uses the AJAX technology to perform all actions (uploading a report, paging, scaling, interactivity in reports, etc.), which allows you to get rid of reloading the entire page save Web traffic, and speed up work. The report engine built using the .NET Core technology is used to render reports. This is a cross-platform technology. It allows you to deploy the application on servers that use operating systems like Windows, macOS, and Linux.
@@ -27,23 +27,29 @@ The **HTML5 Viewer** supports many themes, animated interface, bookmarks, intera
 
 To use the **HTML5 Viewer** in a Web project, you need to install the NuGet package of [Stimulsoft.Reports.Web](https://www.nuget.org/packages/Stimulsoft.Reports.Web):
 
+
 * Select "Manage NuGet Packages ..." in the context menu of the project;
 
-* Specify Stimulsoft.Reports.Web in the search bar on the Browse tab;
+
+* Specify `Stimulsoft.Reports.Web` in the search bar on the Browse tab;
+
 
 * Select the item, define the version of the package, and click **Install**. When updating the package, click the **Update** button.
 
 
-To add the ability to view and export dashboards in a Web project, install the NuGet package [Stimulsoft.Dashboards.Web](https://www.nuget.org/packages/Stimulsoft.Dashboards.Web/) (this package is associated with the package Stimulsoft.Reports.Web. If it is missed, it will be installed automatically):
+To add the ability to view and export dashboards in a Web project, install the NuGet package [Stimulsoft.Dashboards.Web](https://www.nuget.org/packages/Stimulsoft.Dashboards.Web/) (this package is associated with the package `Stimulsoft.Reports.Web`. If it is missed, it will be installed automatically):
+
 
 * Select "Manage NuGet Packages ..." in the context menu of the project;
 
-* Specify Stimulsoft.Dashboards.Web in the search bar on the Browse tab;
+
+* Specify `Stimulsoft.Dashboards.Web` in the search bar on the Browse tab;
+
 
 * Select the item, define the version of the package, and click **Install**. When updating the package, click the **Update** button.
 
 
-* [How this works?](How_to_Work.md)
+* [How It Works](How_to_Work.md)
 * [Interactive Reports](Interaction.md)
 * [Activation](Activation.md)
 * [Timeout](Timeout.md)

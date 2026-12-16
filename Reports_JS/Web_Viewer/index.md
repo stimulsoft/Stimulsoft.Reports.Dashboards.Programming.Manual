@@ -9,10 +9,10 @@
 >
 > See [GitHub](https://github.com/stimulsoft/Samples-JS) examples for working with the JS HTML5 Viewer component. All examples are separate projects, grouped into one solution for Visual Studio.
 
-The **HTML5 Viewer** (**StiViewer**) component is designed to view reports in the web browser. You do not need to install the .NET Framework, ActiveX components or any special plug-ins on the client side. All that is needed is any modern Web browser.
+The **HTML5 Viewer** (`StiViewer`) component is designed to view reports in the web browser. You do not need to install the .NET Framework, ActiveX components or any special plug-ins on the client side. All that is needed is any modern Web browser.
 
 
-With help of **HTML5 Viewer**, you can view, print and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, the viewer supports Mobile and Touch interfaces, which automatically enable when using mobile devices and touch screen monitors.
+With help of **HTML5 Viewer**, you can view, print and export reports on any computer with any operating system installed. Since the viewer only uses HTML and JavaScript technologies, it can be run on tablets and smartphones. Also, the viewer supports `Mobile` and `Touch` interfaces, which automatically enable when using mobile devices and touch screen monitors.
 
 
 The **HTML5 Viewer** component uses the **JavaScript** technology to perform all actions (uploading a report, paging, scaling, interactivity in reports, etc.), which allows you to get rid of reloading the entire page and speed up work.
@@ -25,8 +25,16 @@ The **HTML5 Viewer** component uses the **JavaScript** technology to perform all
 >
 > Since dashboards and reports use the same unified template format - MRT, methods for loading the template and working with data, the word “report” will be used in the documentation text.
 
-To use the **HTML5 Viewer** in project, you need to install the npm package of [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js):
+To use the **HTML5 Viewer** in project, you need to install the `npm` package of [stimulsoft-reports-js](https://www.npmjs.com/package/stimulsoft-reports-js):
+
+
+**Terminal**
+
+```
+...
 npm install stimulsoft-reports-js
+...
+```
 
 If this is not possible, you should add the following scripts to the project.
 
@@ -40,8 +48,16 @@ If this is not possible, you should add the following scripts to the project.
 ...
 ```
 
-Install the npm package to use the HTML5 Viewer in a project to view reports and dashboards [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js):
+Install the `npm` package to use the HTML5 Viewer in a project to view reports and dashboards [stimulsoft-dashboards-js](https://www.npmjs.com/package/stimulsoft-dashboards-js):
+
+
+**Terminal**
+
+```
+...
 npm install stimulsoft-dashboards-js
+...
+```
 
 If this is not possible, you should add the following scripts to the project.
 

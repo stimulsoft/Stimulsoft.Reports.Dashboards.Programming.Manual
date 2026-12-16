@@ -1,8 +1,9 @@
 # Introduction
 
-[System requirements and packages](System_Requirements.md)
-
 We are glad to welcome you to the online version of the documentation of **Stimulsoft Reports** products. The documentation describes the basics of using the **API** of our software. Here we will review how to pass data from code in a report, export reports to various file formats, inherit reports, work with the components and more:
+
+
+The [first part of the documentation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.User.Manual/) contains the description of work with visual parts of **Stimulsoft** products.
 
 
 Welcome to **Stimulsoft**:
@@ -31,7 +32,7 @@ Welcome to **Stimulsoft**:
 
 [Reports and Dashboards for WinForms](../Reports_Net/index.md)
 
-[Reports for Angular](../Reports_Web/Angular/index.md)
+[Reports for Angular](../Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/index.md)
 
 [Reports and Dashboards for JS](../Reports_JS/index.md)
 
@@ -39,10 +40,10 @@ Welcome to **Stimulsoft**:
 
 [Reports and Dashboards for Python](../Reports_and_Dashboards_for_Python/index.md)
 
-[Reports for Java](../Reports_Java/index.md)
+[Reports for Java](../Reports_for_Java/index.md)
 
-[Reports for WPF](../Reports_Wpf/index.md)
+[Reports for WPF](../Reports_for_WPF/index.md)
 
 [PDF Forms](../PDF_Forms/index.md)
 
-The [first part of the documentation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.User.Manual/) contains the description of work with visual parts of **Stimulsoft** products.
+[System requirements and packages](System_Requirements.md)

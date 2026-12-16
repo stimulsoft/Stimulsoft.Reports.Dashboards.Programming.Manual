@@ -17,13 +17,13 @@ If your reports are displaying a **TRIAL** watermark, this means that you are us
 Check out how to activate
 
 * [ASP.NET HTML5 Viewer](../Reports_Web/ASP_NET_Web_Forms/Using_Web_Viewer/Activation.md)
-* [Angular Components](../Reports_Web/Angular/Activation.md)
+* [Angular Components](../Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Activation.md)
 * [ASP.NET HTML5 Designer](../Reports_Web/ASP_NET_Web_Forms/Using_Web_Designer/Activation.md)
 * [JavaScript Components](../Reports_JS/Engine/Activation.md)
 * [ASP.NET MVC HTML5 Viewer](../Reports_Web/ASP_NET_MVC/Using_Web_Viewer/Activation.md)
 * [WinForms Components](../Reports_Net/Activation.md)
 * [ASP.NET MVC HTML5 Designer](../Reports_Web/ASP_NET_MVC/Using_Web_Designer/Activation.md)
-* [Java Components](../Reports_Java/Activation.md)
+* [Java Components](../Reports_for_Java/Activation.md)
 * [ASP.NET Core HTML5 Viewer](../Reports_Web/ASP_NET_Core/Using_Web_Viewer/Activation.md)
-* [WPF Components](../Reports_Wpf/Activation.md)
+* [WPF Components](../Reports_for_WPF/Activation.md)
 * [ASP.NET Core HTML5 Designer](../Reports_Web/ASP_NET_Core/Using_Web_Designer/Activation.md)

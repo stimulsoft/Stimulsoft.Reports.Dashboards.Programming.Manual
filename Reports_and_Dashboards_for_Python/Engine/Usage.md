@@ -1,20 +1,27 @@
 # Usage
 
-Use Python 3.10 or later for both packages. Run pip with the same interpreter as the application.
+Use Python 3.10 or later for both packages. Run `pip` with the same interpreter as the application.
 
-[System requirements and packages](../../Introduction/System_Requirements.md)
 
 To use the reporting tool, just install [stimulsoft-reports](https://pypi.org/project/stimulsoft-reports) or [stimulsoft-dashboards](https://pypi.org/project/stimulsoft-dashboards) package via a package manager by executing one of the following commands:
 
 
-| **console** |
-| --- |
-| python -m pip install stimulsoft-reports |
+**console**
+
+```
+...
+python -m pip install stimulsoft-reports
+...
+```
 
 
-| **console** |
-| --- |
-| python -m pip install stimulsoft-dashboards |
+**console**
+
+```
+...
+python -m pip install stimulsoft-dashboards
+...
+```
 
 
 > **Information**
@@ -30,21 +37,29 @@ The latest available version of the reporting tool will be installed in the curr
 By default, a minimal set of data drivers is installed. The necessary drivers can be additionally installed manually, or use the command to install all available drivers:
 
 
-| **console** |
-| --- |
-| python -m pip install stimulsoft-reports[ext] |
+**console**
+
+```
+...
+python -m pip install stimulsoft-reports[ext]
+...
+```
 
 
-| **console** |
-| --- |
-| python -m pip install stimulsoft-dashboards[ext] |
+**console**
+
+```
+...
+python -m pip install stimulsoft-dashboards[ext]
+...
+```
 
 
 > **Information**
 >
 > The code examples use the Flask framework, as it is one of the most popular and easiest to understand. However, any web framework can be used, since all classes and functions for working with the report generator are universal.
 
-The class for working with the report generator is StiReport. This class allows you to load report templates or documents, build and export reports, process requests, and manage report generator events.
+The class for working with the report generator is `StiReport`. This class allows you to load report templates or documents, build and export reports, process requests, and manage report generator events.
 
 
 For example, to load a report from a file and build it, then display a message in the browser window:
@@ -53,7 +68,7 @@ For example, to load a report from a file and build it, then display a message i
 **app.py**
 
 ```python
-
+...
 from flask import Flask, render_template, url_for, request
 from stimulsoft_reports.report import StiReport
 from stimulsoft_reports.report.enums import StiExportFormat
@@ -73,35 +88,37 @@ def report():
     js = report.javascript.getHtml()
     html = report.getHtml()
     return render_template('report.html', reportJavaScript = js, reportHtml = html)
+...
 ```
 
 
 **index.html**
 
 ```html
-
+...
 <!DOCTYPE html>
 <html>
 
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>Render and Export a Report</title>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Render and Export a Report</title>
 
-    {{ reportJavaScript|safe }}
-</head>
+        {{ reportJavaScript|safe }}
+    </head>
 
-<body>
-    {{ reportHtml|safe }}
-</body>
+    <body>
+        {{ reportHtml|safe }}
+    </body>
 
 </html>
+...
 ```
-
 
 The full example code is available on [GitHub](https://github.com/stimulsoft/Samples-Reports.Python).
 
 
 In this example, the following steps are performed sequentially:
+
 
 - a new instance of the `StiReport` object is created;
 - required event handlers are added;
@@ -122,7 +139,7 @@ Our products [Stimulsoft Reports.PYTHON](https://www.stimulsoft.com/en/products/
 
 | **Name** | **Description** |
 | --- | --- |
-| `getHtml(mode = StiHtmlMode.HtmlScripts)` | Returns the JavaScript and HTML code required for the component to function, including all necessary operations on the report. The `mode` parameter determines the returned format: ·    `StiHtmlMode.Scripts` – only the JavaScript code to embed in a &lt;script&gt;&lt;/script&gt; a complete HTML page; ·    `StiHtmlMode.HtmlScripts` – combined JavaScript and HTML code to embed in an HTML element; ·    `StiHtmlMode.HtmlPage` – a complete HTML page. **Note:** The `getHtml()` method of component objects, for example `report.javascript,` doesn't accept parameters, as it has only one output format. |
+| `getHtml(mode = StiHtmlMode.HtmlScripts)` | Returns the JavaScript and HTML code required for the component to function, including all necessary operations on the report. The `mode` parameter determines the returned format: ·    `StiHtmlMode.Scripts` – only the JavaScript code to embed in a `<script></script>` a complete HTML page; ·    `StiHtmlMode.HtmlScripts` – combined JavaScript and HTML code to embed in an HTML element; ·    `StiHtmlMode.HtmlPage` – a complete HTML page. **Note:** The `getHtml()` method of component objects, for example `report.javascript,` doesn't accept parameters, as it has only one output format. |
 | `renderHtml(elementId: str = None)` | Renders the JavaScript and HTML code required for the component. The `elementId` parameter specifies the HTML element where the component will be rendered. By default, it renders at the current position on the page. |
 | `printHtml()` | Renders a fully prepared HTML page with all necessary scripts for the component. The current HTML template is ignored. This mode is ideal for full-screen report viewing or editing. |
 
@@ -132,7 +149,7 @@ Thus, the above methods allow you to render the component in various ways depend
 **app.py**
 
 ```python
-
+...
 from flask import Flask, url_for, request
 from stimulsoft_reports.report import StiReport
 
@@ -149,25 +166,27 @@ def report():
     report.render()
 
     return report.getFrameworkResponse()
+...
 ```
 
 
 > **Information**
 >
-> When using the Node.js platform to build a report on the Python server side, the specified methods will be called automatically within the handler, and their explicit use is not required.
+> When using the Node.js platform to build a report on the Python server side, the specified methods will be called automatically within the `handler`, and their explicit use is not required.
 
 ### Framework support
+
 
 Currently, built-in support is implemented for three popular Python frameworks: **Flask**, **Django**, and **Tornado**. Universal functions are also available for working with any other frameworks. **Flask** is used in the code examples as one of the most popular and beginner-friendly frameworks. Deployment for Flask was covered earlier. Below are examples of the same code adapted for the other supported frameworks. All of them are very similar and differ only in the specific functions used for each framework.
 
 
-**Django**
+### Django
 
 
 **app.py**
 
 ```python
-
+...
 from django.shortcuts import render
 from django.templatetags.static import static
 from stimulsoft_reports.report import StiReport
@@ -185,43 +204,45 @@ def report(request):
     js = report.javascript.getHtml()
     html = report.getHtml()
     return render(request, 'report.html', {'reportJavaScript': js, 'reportHtml': html})
+...
 ```
 
 
 **report.html**
 
 ```html
-
+...
 <!DOCTYPE html>
 <html>
 
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>Render and Export a Report</title>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Render and Export a Report</title>
 
-    {{ reportJavaScript|safe }}
+        {{ reportJavaScript|safe }}
 
         <script type="text/javascript">
-        function afterRender() {
-        alert('Done!');
-        }
-   </script>
-</head>
+            function afterRender() {
+                alert('Done!');
+            }
+        </script>
+    </head>
 
-<body>
-    {{ reportHtml|safe }}
-</body>
+    <body>
+        {{ reportHtml|safe }}
+    </body>
 
 </html>
+...
 ```
 
-**Tornado**
+### Tornado
 
 
 **app.py**
 
 ```python
-
+...
 import asyncio, os
 from tornado.web import Application, RequestHandler, url
 from stimulsoft_reports.report import StiReport
@@ -245,36 +266,39 @@ class ReportHandler(RequestHandler):
         handler = StiHandler()
         if handler.processRequest(self.request):
             return handler.getFrameworkResponse(self)
+...
 ```
 
 
 **report.html**
 
 ```html
-
+...
 <!DOCTYPE html>
 <html>
 
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>Render and Export a Report</title>
-    
-    {% raw reportJavaScript %}
-        <script type="text/javascript">
-        function afterRender() {
-        alert('Done!');
-        }
-   </script>
-</head>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <title>Render and Export a Report</title>
 
-<body>
-    {% raw reportHtml %}
-</body>
+        {% raw reportJavaScript %}
+        <script type="text/javascript">
+            function afterRender() {
+                alert('Done!');
+            }
+        </script>
+    </head>
+
+    <body>
+        {% raw reportHtml %}
+    </body>
 
 </html>
+...
 ```
 
 ### Universal functions
+
 
 When using any other framework, instead of the `getFrameworkResponse()` method, you should use the `getResponse()` method, which returns a `StiResponse` object containing all the necessary parameters for forming the response:
 
@@ -282,7 +306,7 @@ When using any other framework, instead of the `getFrameworkResponse()` method, 
 **app.py**
 
 ```python
-
+...
 from stimulsoft_reports.report import StiReport
 
 def report():
@@ -301,6 +325,7 @@ def report():
 
     js = report.javascript.getHtml()
     html = report.getHtml()
+...
 ```
 
 
@@ -309,3 +334,6 @@ def report():
 > In most cases, to work with the product, you should use only Python code, which provides interaction with all the main features. To configure the product more precisely and utilize all the capabilities of the JS reporting software, you must use JavaScript code. The option to deploy a product using only JavaScript code is described in the [Reports and Dashboards for JS](../../Reports_JS/index.md) section. In this case, the use of Python code is required only to [connect data adapters](Connecting_SQL_Data.md).
 
 Various deployment and optimization options are discussed in the section [Optimizing scripts loading](Optimazing_scripts_loading.md).
+
+
+[System requirements and packages](../../Introduction/System_Requirements.md)

@@ -185,6 +185,50 @@
 - [Add custom functions](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/ASP_NET_Core_Razor/Using_Web_Designer/Add_Custom_Functions.md)
 - [Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/ASP_NET_Core_Razor/Using_Web_Designer/Settings.md)
 
+## Reports with React and ASP.NET Core
+
+- [Getting Started](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_with_React_and_ASP_NET_Core/Get_Started.md)
+
+## Reports and Dashboards with Angular and ASP.NET Core
+
+- [Get Started](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Get_Started.md)
+- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Activation.md)
+- [Angular Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer/index.md)
+- [How the Viewer Works](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_How_this_Works.md)
+- [Showing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Showing_Reports.md)
+- [Connecting Data](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Connecting_Data.md)
+- [Localization](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_Localization.md)
+- [Using Themes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_Using_Themes.md)
+- [Basic Features](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Basic_Features.md)
+- [Printing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Printing_Reports.md)
+- [Exporting Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Exporting_Reports.md)
+- [Viewing Modes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Viewing_Modes.md)
+- [Work with Parameters](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Work_with_Parameters.md)
+- [Work with Bookmarks](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Work_with_Bookmarks.md)
+- [Dynamic Sorting, Collapsing, and Drill-Down](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Dynamic_Sorting_Collapsing_and_Drill_Down.md)
+- [Editing Report](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Editing_Report.md)
+- [Sending Report by Email](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Sending_Report_by_Email.md)
+- [Calling Designer from Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Calling_Designer_from_Viewer.md)
+- [Caching](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_Caching.md)
+- [Additional Methods](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_Additional_Methods.md)
+- [Export and Printing from Code](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Export_and_Printing_from_Code.md)
+- [Timeout](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Viewer_Timeout.md)
+- [Viewer Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Viewer_Settings.md)
+- [API References](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/API_References.md)
+- [Angular Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer/index.md)
+- [How the Designer Works](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_How_this_Works.md)
+- [Editing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Editing_Reports.md)
+- [Creating New Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Creating_New_Reports.md)
+- [Preview](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Preview.md)
+- [Additional Features of Preview](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Additional_Features_of_Preview.md)
+- [Saving Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Saving_Reports.md)
+- [Localization](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_Localization.md)
+- [Using Themes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_Using_Themes.md)
+- [Caching](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_Caching.md)
+- [Additional Methods](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_Additional_Methods.md)
+- [Timeout](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Angular_Designer_Timeout.md)
+- [Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_with_Angular_and_ASP_NET_Core/Settings.md)
+
 ## Reports and Dashboards for Blazor
 
 - [Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Blazor/Using_Web_Viewer/index.md)
@@ -217,49 +261,6 @@
 - [Using Themes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Blazor/Using_Web_Designer/Using_Themes.md)
 - [Designer Events](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Blazor/Using_Web_Designer/Events.md)
 - [Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Blazor/Using_Web_Designer/Settings.md)
-
-## React with ASP.NET Core
-
-
-## Reports for Angular
-
-- [Get Started](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Get_Started.md)
-- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Activation.md)
-- [Angular Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/index.md)
-- [How this Works](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/How_to_Work.md)
-- [Showing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Showing_Reports.md)
-- [Connecting Data](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Connecting_Data.md)
-- [Localization](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Localization.md)
-- [Using Themes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Using_Themes.md)
-- [Basic Features](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Main_Features.md)
-- [Printing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Printing_Reports.md)
-- [Exporting Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Export.md)
-- [Viewing Modes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Mode_of_Show.md)
-- [Work with Parameters](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Work_with_Parameters.md)
-- [Work with Bookmarks](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Work_with_Bookmarks.md)
-- [Dynamic Sorting, Collapsing, and Drill-Down](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Interaction.md)
-- [Editing Report](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Editable.md)
-- [Sending Report by Email](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Send_Email.md)
-- [Calling Designer from Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Call_Designer.md)
-- [Caching](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Caching.md)
-- [Additional Methods](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Additional_methods.md)
-- [Export and Printing from Code](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Export_and_Print.md)
-- [Timeout](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Timeout.md)
-- [Viewer Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/Settings.md)
-- [API References](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Viewer/API_References.md)
-- [Angular Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/index.md)
-- [How this Works](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/How_It_Works.md)
-- [Editing Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Add_Designer.md)
-- [Creating New Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Creating_Report.md)
-- [Preview](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Preview.md)
-- [Additional Features of Preview](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Additional_Functionality_of_Preview.md)
-- [Saving Reports](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Save_Report.md)
-- [Localization](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Localization.md)
-- [Using Themes](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Using_Themes.md)
-- [Caching](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Caching.md)
-- [Additional Methods](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Events.md)
-- [Timeout](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Timeout.md)
-- [Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Web/Angular/Using_Web_Designer/Settings.md)
 
 ## Reports and Dashboards for JS
 
@@ -410,33 +411,27 @@
 - [Designer Events](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_for_Python/Web_Designer/Events.md)
 - [Designer Settings](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_and_Dashboards_for_Python/Web_Designer/Settings.md)
 
-## Reports.Java
+## Reports for Java
 
-- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Java/Activation.md)
-- [Java Swing viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Showing_Reports_in_Java/index.md)
-- [Display a report in Swing](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Showing_Reports_in_Java/Showing_Reports.md)
-- [Custom Functions](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Showing_Reports_in_Java/Totals.md)
-- [Java HTML5 Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/index.md)
-- [Installation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Installation.md)
-- [Creating Project](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Creating_Project.md)
-- [Creating a Sample Page](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Creating_Sample_Page.md)
-- [Create a Sample Page With Report HTML5 Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Create_Sample_Page_With_Report_Web_Viewer.md)
-- [Description of Webviewer Tag](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Description_of_Webviewer_Tag.md)
-- [Options](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Options.md)
-- [Template JDBC Connections](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Viewer/Template_JDBC_Connections.md)
-- [HTML5 Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Designer/index.md)
-- [Installation and Description HTML5 Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Designer/Working_With_Report_Code.md)
-- [Template JDBC Coonections](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Using_Java_HTML5_Designer/Template_JDBC_Coonections.md)
+- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/Activation.md)
+- [HTML5 Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/HTML5_Designer/index.md)
+- [Installing and Configuring the Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/HTML5_Designer/First_Run.md)
+- [JDBC Connection Templates](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/HTML5_Designer/Template_JDBC_Conections.md)
+- [Java Swing viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/Swing_Viewer/index.md)
+- [Display a report in Swing](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/Swing_Viewer/Showing_Reports.md)
+- [HTML5 Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Java/HTML5_Viewer.md)
 
-## Avalonia report viewer
+## Reports for Avalonia
 
+- [Report Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_Avalonia/Viewer.md)
 
-## Reports.WPF
+## Reports for WPF
 
-- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Wpf/Activation.md)
-- [Wpf Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Wpf/Viewer/index.md)
-- [Display a report in WPF](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Wpf/Viewer/How_to_Show_Report.md)
-- [Dot-Matrix Mode of Wpf Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_Wpf/Viewer/Dot_Matrix_Mode.md)
+- [Activation](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_WPF/Activation.md)
+- [WPF Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_WPF/Viewer/index.md)
+- [Display a report in WPF](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_WPF/Viewer/How_to_Show_Report.md)
+- [Dot-Matrix Mode in the WPF Viewer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_WPF/Viewer/Dot_Matrix_Mode.md)
+- [WPF Designer](https://docs.stimulsoft.com/Stimulsoft.Reports.Dashboards.Programming.Manual/Reports_for_WPF/Designer.md)
 
 ## Engine
 
